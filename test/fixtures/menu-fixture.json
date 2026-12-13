@@ -1,0 +1,1842 @@
+{
+ "en": {
+  "locale": "en",
+  "branch": {
+   "id": "branch-bas",
+   "slug": "bas-mall",
+   "code": "BAS",
+   "name": "BAS Mall",
+   "address": "Abu Dhabi",
+   "opening_hours": "Daily 7:00 am – 11:00 pm",
+   "phone": "+97125550100",
+   "email": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Maison+Samira+Maatouk+BAS+Mall",
+   "review_url": "https://www.google.com/maps/search/?api=1&query=Maison+Samira+Maatouk+BAS+Mall"
+  },
+  "settings": {
+   "show_price_decimals": false,
+   "show_sold_out": true
+  },
+  "banners": [
+   {
+    "id": "b1",
+    "click_url": null,
+    "title": "The Art of the Blend",
+    "headline": "The Art of the Blend",
+    "subline": "Coffee, pastry and time well spent",
+    "cta_label": null,
+    "media": {
+     "id": "b1m",
+     "type": "image",
+     "path": null,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Cappuccinos_and_cake_%28Unsplash%29.jpg/1280px-Cappuccinos_and_cake_%28Unsplash%29.jpg",
+     "width": 1500,
+     "height": 1000,
+     "alt_en": "The Art of the Blend",
+     "alt_ar": "فن المزج",
+     "poster": null
+    }
+   },
+   {
+    "id": "b2",
+    "click_url": null,
+    "title": "Morning ritual",
+    "headline": "Morning ritual",
+    "subline": "Fresh croissants from 7 am",
+    "cta_label": null,
+    "media": {
+     "id": "b2m",
+     "type": "image",
+     "path": null,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Breakfast_on_a_table_%28Unsplash%29.jpg/1280px-Breakfast_on_a_table_%28Unsplash%29.jpg",
+     "width": 1000,
+     "height": 1500,
+     "alt_en": "Morning ritual",
+     "alt_ar": "طقوس الصباح",
+     "poster": null
+    }
+   }
+  ],
+  "offers": [
+   {
+    "id": "o1",
+    "type": "festive",
+    "custom_type_label": null,
+    "end_at": "2027-01-12T20:00:00Z",
+    "title": "Festive Specials",
+    "short_description": "Seasonal drinks and desserts, for a limited time",
+    "description": "Our festive hot chocolate and saffron latte are back for the season.",
+    "terms": "While stocks last. Available at all branches.",
+    "media": null,
+    "product_ids": [
+     "p-festive-hot-chocolate",
+     "p-saffron-latte"
+    ]
+   },
+   {
+    "id": "o2",
+    "type": "bogo",
+    "custom_type_label": null,
+    "end_at": null,
+    "title": "Buy one, get one: iced coffees",
+    "short_description": "Weekdays 2–5 pm",
+    "description": null,
+    "terms": "Same drink, same size. Cannot be combined with other offers.",
+    "media": null,
+    "product_ids": []
+   }
+  ],
+  "categories": [
+   {
+    "id": "c1",
+    "icon": "egg-fried",
+    "name": "Breakfast",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c2",
+    "icon": "coffee",
+    "name": "Hot Coffee",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c3",
+    "icon": "cup-soda",
+    "name": "Cold Coffee",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c4",
+    "icon": "leaf",
+    "name": "Tea",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c5",
+    "icon": "citrus",
+    "name": "Fresh Juices",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c6",
+    "icon": "sandwich",
+    "name": "Sandwiches",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c7",
+    "icon": "chef-hat",
+    "name": "Main Courses",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c8",
+    "icon": "cake-slice",
+    "name": "Desserts",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c9",
+    "icon": "croissant",
+    "name": "Bakery",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c10",
+    "icon": "sparkles",
+    "name": "Seasonal Specials",
+    "description": null,
+    "media": null
+   }
+  ],
+  "products": [
+   {
+    "id": "p-eggs-benedict",
+    "slug": "eggs-benedict",
+    "category_id": "c1",
+    "name": "Eggs Benedict",
+    "short_description": "Poached eggs, hollandaise, toasted brioche",
+    "description": "Poached eggs, hollandaise, toasted brioche",
+    "price": 48,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "eggs",
+     "milk",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-shakshuka",
+    "slug": "shakshuka",
+    "category_id": "c1",
+    "name": "Shakshuka",
+    "short_description": "Eggs baked in spiced tomato and peppers",
+    "description": "Eggs baked in spiced tomato and peppers",
+    "price": 42,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "spicy"
+    ],
+    "allergens": [
+     "eggs",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-foul-medames",
+    "slug": "foul-medames",
+    "category_id": "c1",
+    "name": "Foul Medames",
+    "short_description": "Slow-cooked fava beans, olive oil, lemon, warm bread",
+    "description": "Slow-cooked fava beans, olive oil, lemon, warm bread",
+    "price": 32,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-halloumi-croissant",
+    "slug": "halloumi-croissant",
+    "category_id": "c1",
+    "name": "Halloumi Croissant",
+    "short_description": "Grilled halloumi, tomato, za'atar in a butter croissant",
+    "description": "Grilled halloumi, tomato, za'atar in a butter croissant",
+    "price": 34,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "sesame"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-labneh-manakish",
+    "slug": "labneh-manakish",
+    "category_id": "c1",
+    "name": "Labneh Manakish",
+    "short_description": "Fresh labneh, mint, olives on stone-baked dough",
+    "description": "Fresh labneh, mint, olives on stone-baked dough",
+    "price": 26,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-acai-bowl",
+    "slug": "acai-bowl",
+    "category_id": "c1",
+    "name": "Açaí Bowl",
+    "short_description": "Açaí, granola, banana, berries, honey",
+    "description": "Açaí, granola, banana, berries, honey",
+    "price": 42,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "tree_nuts",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-espresso",
+    "slug": "espresso",
+    "category_id": "c2",
+    "name": "Espresso",
+    "short_description": "A short, rich double shot",
+    "description": "A short, rich double shot",
+    "price": 14,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": [
+     {
+      "id": "m3",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nathan_Dumlao_2017-05-27_%28Unsplash%29.jpg/1280px-Nathan_Dumlao_2017-05-27_%28Unsplash%29.jpg",
+      "width": 1000,
+      "height": 1500,
+      "alt_en": "Espresso poured into a white cup",
+      "alt_ar": "Espresso poured into a white cup",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-americano",
+    "slug": "americano",
+    "category_id": "c2",
+    "name": "Americano",
+    "short_description": "Double espresso lengthened with hot water",
+    "description": "Double espresso lengthened with hot water",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": [
+     {
+      "id": "m4",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Karl_chor_2015-03-13_%28Unsplash%29.jpg/1280px-Karl_chor_2015-03-13_%28Unsplash%29.jpg",
+      "width": 1510,
+      "height": 1000,
+      "alt_en": "Black coffee on a terrace table",
+      "alt_ar": "Black coffee on a terrace table",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-cappuccino",
+    "slug": "cappuccino",
+    "category_id": "c2",
+    "name": "Cappuccino",
+    "short_description": "Double espresso, steamed milk, deep foam",
+    "description": "Double espresso, steamed milk, deep foam",
+    "price": 24,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m1",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Latte_art_on_cappuccino_%28Unsplash%29.jpg/1280px-Latte_art_on_cappuccino_%28Unsplash%29.jpg",
+      "width": 1780,
+      "height": 1000,
+      "alt_en": "Cappuccino with rosetta latte art",
+      "alt_ar": "Cappuccino with rosetta latte art",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-latte",
+    "slug": "latte",
+    "category_id": "c2",
+    "name": "Latte",
+    "short_description": "Double espresso, silky steamed milk",
+    "description": "Double espresso, silky steamed milk",
+    "price": 25,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m2",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Making_a_latte_%28Unsplash%29.jpg/1280px-Making_a_latte_%28Unsplash%29.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Milk poured into a latte",
+      "alt_ar": "Milk poured into a latte",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-flat-white",
+    "slug": "flat-white",
+    "category_id": "c2",
+    "name": "Flat White",
+    "short_description": "Ristretto shots, thin velvety milk",
+    "description": "Ristretto shots, thin velvety milk",
+    "price": 24,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m5",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Close-up_of_Woman_Holding_Coffee_Cup_at_Cafe_%2828217840617%29.jpg/1280px-Close-up_of_Woman_Holding_Coffee_Cup_at_Cafe_%2828217840617%29.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Flat white with latte art",
+      "alt_ar": "Flat white with latte art",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-spanish-latte",
+    "slug": "spanish-latte",
+    "category_id": "c2",
+    "name": "Spanish Latte",
+    "short_description": "Espresso, milk and condensed milk",
+    "description": "Espresso, milk and condensed milk",
+    "price": 26,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m6",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Latte_art_3.jpg/1280px-Latte_art_3.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Spanish latte being poured",
+      "alt_ar": "Spanish latte being poured",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-arabic-coffee",
+    "slug": "arabic-coffee",
+    "category_id": "c2",
+    "name": "Arabic Coffee",
+    "short_description": "Light-roast coffee with cardamom and saffron, served with dates",
+    "description": "Light-roast coffee with cardamom and saffron, served with dates",
+    "price": 20,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-iced-latte",
+    "slug": "iced-latte",
+    "category_id": "c3",
+    "name": "Iced Latte",
+    "short_description": "Espresso over ice and cold milk",
+    "description": "Espresso over ice and cold milk",
+    "price": 25,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-iced-spanish-latte",
+    "slug": "iced-spanish-latte",
+    "category_id": "c3",
+    "name": "Iced Spanish Latte",
+    "short_description": "Our Spanish latte, over ice",
+    "description": "Our Spanish latte, over ice",
+    "price": 28,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-cold-brew",
+    "slug": "cold-brew",
+    "category_id": "c3",
+    "name": "Cold Brew",
+    "short_description": "Steeped for 18 hours, smooth and low in acidity",
+    "description": "Steeped for 18 hours, smooth and low in acidity",
+    "price": 24,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-karak-chai",
+    "slug": "karak-chai",
+    "category_id": "c4",
+    "name": "Karak Chai",
+    "short_description": "Strong black tea, milk, cardamom",
+    "description": "Strong black tea, milk, cardamom",
+    "price": 15,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-moroccan-mint-tea",
+    "slug": "moroccan-mint-tea",
+    "category_id": "c4",
+    "name": "Moroccan Mint Tea",
+    "short_description": "Green tea with fresh mint, lightly sweet",
+    "description": "Green tea with fresh mint, lightly sweet",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-orange-juice",
+    "slug": "orange-juice",
+    "category_id": "c5",
+    "name": "Fresh Orange",
+    "short_description": "Pressed to order",
+    "description": "Pressed to order",
+    "price": 22,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-lemon-mint",
+    "slug": "lemon-mint",
+    "category_id": "c5",
+    "name": "Lemon Mint",
+    "short_description": "Lemon, fresh mint, crushed ice",
+    "description": "Lemon, fresh mint, crushed ice",
+    "price": 20,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-avocado-date-shake",
+    "slug": "avocado-date-shake",
+    "category_id": "c5",
+    "name": "Avocado Date Shake",
+    "short_description": "Avocado, Medjool dates, milk, honey",
+    "description": "Avocado, Medjool dates, milk, honey",
+    "price": 32,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-club-sandwich",
+    "slug": "club-sandwich",
+    "category_id": "c6",
+    "name": "Club Sandwich",
+    "short_description": "Chicken, turkey, egg, cheese, toasted bread",
+    "description": "Chicken, turkey, egg, cheese, toasted bread",
+    "price": 44,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "gluten",
+     "eggs",
+     "milk",
+     "mustard"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-halloumi-pesto-panini",
+    "slug": "halloumi-pesto-panini",
+    "category_id": "c6",
+    "name": "Halloumi Pesto Panini",
+    "short_description": "Halloumi, basil pesto, roasted peppers",
+    "description": "Halloumi, basil pesto, roasted peppers",
+    "price": 38,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "contains_nuts"
+    ],
+    "allergens": [
+     "gluten",
+     "milk",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-chicken-shawarma-wrap",
+    "slug": "chicken-shawarma-wrap",
+    "category_id": "c6",
+    "name": "Chicken Shawarma Wrap",
+    "short_description": "Marinated chicken, garlic sauce, pickles",
+    "description": "Marinated chicken, garlic sauce, pickles",
+    "price": 36,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-grilled-chicken-platter",
+    "slug": "grilled-chicken-platter",
+    "category_id": "c7",
+    "name": "Grilled Chicken Platter",
+    "short_description": "Half chicken, garlic sauce, fries, salad",
+    "description": "Half chicken, garlic sauce, fries, salad",
+    "price": 68,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "gluten_free"
+    ],
+    "allergens": [
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-salmon-freekeh",
+    "slug": "salmon-freekeh",
+    "category_id": "c7",
+    "name": "Salmon with Freekeh",
+    "short_description": "Roasted salmon, smoked freekeh, lemon herb dressing",
+    "description": "Roasted salmon, smoked freekeh, lemon herb dressing",
+    "price": 89,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "fish",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-mushroom-risotto",
+    "slug": "mushroom-risotto",
+    "category_id": "c7",
+    "name": "Mushroom Risotto",
+    "short_description": "Arborio rice, wild mushrooms, parmesan",
+    "description": "Arborio rice, wild mushrooms, parmesan",
+    "price": 62,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "gluten_free"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-kunafa",
+    "slug": "kunafa",
+    "category_id": "c8",
+    "name": "Kunafa",
+    "short_description": "Warm cheese kunafa, orange-blossom syrup, pistachio",
+    "description": "Warm cheese kunafa, orange-blossom syrup, pistachio",
+    "price": 34,
+    "is_available": false,
+    "is_featured": true,
+    "labels": [
+     "contains_nuts",
+     "signature"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-chocolate-cake",
+    "slug": "chocolate-cake",
+    "category_id": "c8",
+    "name": "Chocolate Cake",
+    "short_description": "Layers of dark chocolate sponge and ganache",
+    "description": "Layers of dark chocolate sponge and ganache",
+    "price": 34,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-pistachio-cheesecake",
+    "slug": "pistachio-cheesecake",
+    "category_id": "c8",
+    "name": "Pistachio Cheesecake",
+    "short_description": "Baked cheesecake, pistachio cream",
+    "description": "Baked cheesecake, pistachio cream",
+    "price": 36,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-umm-ali",
+    "slug": "umm-ali",
+    "category_id": "c8",
+    "name": "Umm Ali",
+    "short_description": "Baked puff pastry, milk, nuts, raisins",
+    "description": "Baked puff pastry, milk, nuts, raisins",
+    "price": 30,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-butter-croissant",
+    "slug": "butter-croissant",
+    "category_id": "c9",
+    "name": "Butter Croissant",
+    "short_description": "Laminated with French butter, baked every morning",
+    "description": "Laminated with French butter, baked every morning",
+    "price": 14,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-zaatar-croissant",
+    "slug": "zaatar-croissant",
+    "category_id": "c9",
+    "name": "Za'atar Croissant",
+    "short_description": "Butter croissant with za'atar and olive oil",
+    "description": "Butter croissant with za'atar and olive oil",
+    "price": 16,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "sesame"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-date-maamoul",
+    "slug": "date-maamoul",
+    "category_id": "c9",
+    "name": "Date Maamoul (3 pcs)",
+    "short_description": "Semolina shortbread filled with dates",
+    "description": "Semolina shortbread filled with dates",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "gluten",
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-festive-hot-chocolate",
+    "slug": "festive-hot-chocolate",
+    "category_id": "c10",
+    "name": "Festive Hot Chocolate",
+    "short_description": "Dark chocolate, cinnamon, whipped cream",
+    "description": "Dark chocolate, cinnamon, whipped cream",
+    "price": 28,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-saffron-latte",
+    "slug": "saffron-latte",
+    "category_id": "c10",
+    "name": "Saffron Latte",
+    "short_description": "Espresso, milk, saffron and a touch of rose",
+    "description": "Espresso, milk, saffron and a touch of rose",
+    "price": 29,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   }
+  ],
+  "labels": {
+   "vegetarian": {
+    "name": "Vegetarian",
+    "icon": "leaf"
+   },
+   "vegan": {
+    "name": "Vegan",
+    "icon": "sprout"
+   },
+   "gluten_free": {
+    "name": "Gluten-free",
+    "icon": "wheat-off"
+   },
+   "contains_nuts": {
+    "name": "Contains nuts",
+    "icon": "nut"
+   },
+   "spicy": {
+    "name": "Spicy",
+    "icon": "flame"
+   },
+   "signature": {
+    "name": "Signature",
+    "icon": "sparkles"
+   }
+  },
+  "allergens": {
+   "gluten": "Gluten",
+   "milk": "Milk",
+   "eggs": "Eggs",
+   "tree_nuts": "Tree nuts",
+   "sesame": "Sesame",
+   "fish": "Fish",
+   "mustard": "Mustard"
+  },
+  "next_change": null
+ },
+ "ar": {
+  "locale": "ar",
+  "branch": {
+   "id": "branch-bas",
+   "slug": "bas-mall",
+   "code": "BAS",
+   "name": "باس مول",
+   "address": "أبوظبي",
+   "opening_hours": "يوميًا ٧:٠٠ صباحًا – ١١:٠٠ مساءً",
+   "phone": "+97125550100",
+   "email": null,
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Maison+Samira+Maatouk+BAS+Mall",
+   "review_url": "https://www.google.com/maps/search/?api=1&query=Maison+Samira+Maatouk+BAS+Mall"
+  },
+  "settings": {
+   "show_price_decimals": false,
+   "show_sold_out": true
+  },
+  "banners": [
+   {
+    "id": "b1",
+    "click_url": null,
+    "title": "فن المزج",
+    "headline": "فن المزج",
+    "subline": "قهوة ومعجنات ووقت يستحق",
+    "cta_label": null,
+    "media": {
+     "id": "b1m",
+     "type": "image",
+     "path": null,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Cappuccinos_and_cake_%28Unsplash%29.jpg/1280px-Cappuccinos_and_cake_%28Unsplash%29.jpg",
+     "width": 1500,
+     "height": 1000,
+     "alt_en": "The Art of the Blend",
+     "alt_ar": "فن المزج",
+     "poster": null
+    }
+   },
+   {
+    "id": "b2",
+    "click_url": null,
+    "title": "طقوس الصباح",
+    "headline": "طقوس الصباح",
+    "subline": "كرواسون طازج من السابعة صباحًا",
+    "cta_label": null,
+    "media": {
+     "id": "b2m",
+     "type": "image",
+     "path": null,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Breakfast_on_a_table_%28Unsplash%29.jpg/1280px-Breakfast_on_a_table_%28Unsplash%29.jpg",
+     "width": 1000,
+     "height": 1500,
+     "alt_en": "Morning ritual",
+     "alt_ar": "طقوس الصباح",
+     "poster": null
+    }
+   }
+  ],
+  "offers": [
+   {
+    "id": "o1",
+    "type": "festive",
+    "custom_type_label": null,
+    "end_at": "2027-01-12T20:00:00Z",
+    "title": "أطباق الموسم",
+    "short_description": "مشروبات وحلويات موسمية لفترة محدودة",
+    "description": "عادت الشوكولاتة الساخنة ولاتيه الزعفران لهذا الموسم.",
+    "terms": "حتى نفاد الكمية. متوفر في جميع الفروع.",
+    "media": null,
+    "product_ids": [
+     "p-festive-hot-chocolate",
+     "p-saffron-latte"
+    ]
+   },
+   {
+    "id": "o2",
+    "type": "bogo",
+    "custom_type_label": null,
+    "end_at": null,
+    "title": "اشترِ واحدًا واحصل على الثاني: القهوة المثلجة",
+    "short_description": "أيام الأسبوع من ٢ إلى ٥ مساءً",
+    "description": null,
+    "terms": "نفس المشروب ونفس الحجم. لا يمكن دمجه مع عروض أخرى.",
+    "media": null,
+    "product_ids": []
+   }
+  ],
+  "categories": [
+   {
+    "id": "c1",
+    "icon": "egg-fried",
+    "name": "الفطور",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c2",
+    "icon": "coffee",
+    "name": "القهوة الساخنة",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c3",
+    "icon": "cup-soda",
+    "name": "القهوة الباردة",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c4",
+    "icon": "leaf",
+    "name": "الشاي",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c5",
+    "icon": "citrus",
+    "name": "العصائر الطازجة",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c6",
+    "icon": "sandwich",
+    "name": "السندويشات",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c7",
+    "icon": "chef-hat",
+    "name": "الأطباق الرئيسية",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c8",
+    "icon": "cake-slice",
+    "name": "الحلويات",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c9",
+    "icon": "croissant",
+    "name": "المخبوزات",
+    "description": null,
+    "media": null
+   },
+   {
+    "id": "c10",
+    "icon": "sparkles",
+    "name": "أطباق الموسم",
+    "description": null,
+    "media": null
+   }
+  ],
+  "products": [
+   {
+    "id": "p-eggs-benedict",
+    "slug": "eggs-benedict",
+    "category_id": "c1",
+    "name": "بيض بنديكت",
+    "short_description": "بيض مسلوق مع صلصة الهولنديز وخبز البريوش",
+    "description": "بيض مسلوق مع صلصة الهولنديز وخبز البريوش",
+    "price": 48,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "eggs",
+     "milk",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-shakshuka",
+    "slug": "shakshuka",
+    "category_id": "c1",
+    "name": "شكشوكة",
+    "short_description": "بيض مطهو في صلصة الطماطم والفلفل المتبلة",
+    "description": "بيض مطهو في صلصة الطماطم والفلفل المتبلة",
+    "price": 42,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "spicy"
+    ],
+    "allergens": [
+     "eggs",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-foul-medames",
+    "slug": "foul-medames",
+    "category_id": "c1",
+    "name": "فول مدمس",
+    "short_description": "فول مطهو ببطء مع زيت الزيتون والليمون والخبز",
+    "description": "فول مطهو ببطء مع زيت الزيتون والليمون والخبز",
+    "price": 32,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-halloumi-croissant",
+    "slug": "halloumi-croissant",
+    "category_id": "c1",
+    "name": "كرواسون حلوم",
+    "short_description": "حلوم مشوي مع الطماطم والزعتر في كرواسون بالزبدة",
+    "description": "حلوم مشوي مع الطماطم والزعتر في كرواسون بالزبدة",
+    "price": 34,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "sesame"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-labneh-manakish",
+    "slug": "labneh-manakish",
+    "category_id": "c1",
+    "name": "منقوشة لبنة",
+    "short_description": "لبنة طازجة مع النعناع والزيتون على عجينة مخبوزة",
+    "description": "لبنة طازجة مع النعناع والزيتون على عجينة مخبوزة",
+    "price": 26,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-acai-bowl",
+    "slug": "acai-bowl",
+    "category_id": "c1",
+    "name": "وعاء الأساي",
+    "short_description": "أساي مع الغرانولا والموز والتوت والعسل",
+    "description": "أساي مع الغرانولا والموز والتوت والعسل",
+    "price": 42,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "tree_nuts",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-espresso",
+    "slug": "espresso",
+    "category_id": "c2",
+    "name": "إسبريسو",
+    "short_description": "جرعة مزدوجة مركزة وغنية",
+    "description": "جرعة مزدوجة مركزة وغنية",
+    "price": 14,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": [
+     {
+      "id": "m3",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nathan_Dumlao_2017-05-27_%28Unsplash%29.jpg/1280px-Nathan_Dumlao_2017-05-27_%28Unsplash%29.jpg",
+      "width": 1000,
+      "height": 1500,
+      "alt_en": "Espresso poured into a white cup",
+      "alt_ar": "Espresso poured into a white cup",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-americano",
+    "slug": "americano",
+    "category_id": "c2",
+    "name": "أمريكانو",
+    "short_description": "إسبريسو مزدوج مع الماء الساخن",
+    "description": "إسبريسو مزدوج مع الماء الساخن",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": [
+     {
+      "id": "m4",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Karl_chor_2015-03-13_%28Unsplash%29.jpg/1280px-Karl_chor_2015-03-13_%28Unsplash%29.jpg",
+      "width": 1510,
+      "height": 1000,
+      "alt_en": "Black coffee on a terrace table",
+      "alt_ar": "Black coffee on a terrace table",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-cappuccino",
+    "slug": "cappuccino",
+    "category_id": "c2",
+    "name": "كابتشينو",
+    "short_description": "إسبريسو مزدوج مع حليب مبخر ورغوة كثيفة",
+    "description": "إسبريسو مزدوج مع حليب مبخر ورغوة كثيفة",
+    "price": 24,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m1",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Latte_art_on_cappuccino_%28Unsplash%29.jpg/1280px-Latte_art_on_cappuccino_%28Unsplash%29.jpg",
+      "width": 1780,
+      "height": 1000,
+      "alt_en": "Cappuccino with rosetta latte art",
+      "alt_ar": "Cappuccino with rosetta latte art",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-latte",
+    "slug": "latte",
+    "category_id": "c2",
+    "name": "لاتيه",
+    "short_description": "إسبريسو مزدوج مع حليب مبخر ناعم",
+    "description": "إسبريسو مزدوج مع حليب مبخر ناعم",
+    "price": 25,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m2",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Making_a_latte_%28Unsplash%29.jpg/1280px-Making_a_latte_%28Unsplash%29.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Milk poured into a latte",
+      "alt_ar": "Milk poured into a latte",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-flat-white",
+    "slug": "flat-white",
+    "category_id": "c2",
+    "name": "فلات وايت",
+    "short_description": "جرعات ريستريتو مع حليب مخملي خفيف",
+    "description": "جرعات ريستريتو مع حليب مخملي خفيف",
+    "price": 24,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m5",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Close-up_of_Woman_Holding_Coffee_Cup_at_Cafe_%2828217840617%29.jpg/1280px-Close-up_of_Woman_Holding_Coffee_Cup_at_Cafe_%2828217840617%29.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Flat white with latte art",
+      "alt_ar": "Flat white with latte art",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-spanish-latte",
+    "slug": "spanish-latte",
+    "category_id": "c2",
+    "name": "سبانش لاتيه",
+    "short_description": "إسبريسو مع الحليب والحليب المكثف",
+    "description": "إسبريسو مع الحليب والحليب المكثف",
+    "price": 26,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": [
+     {
+      "id": "m6",
+      "type": "image",
+      "path": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Latte_art_3.jpg/1280px-Latte_art_3.jpg",
+      "width": 1500,
+      "height": 1000,
+      "alt_en": "Spanish latte being poured",
+      "alt_ar": "Spanish latte being poured",
+      "poster": null
+     }
+    ]
+   },
+   {
+    "id": "p-arabic-coffee",
+    "slug": "arabic-coffee",
+    "category_id": "c2",
+    "name": "قهوة عربية",
+    "short_description": "قهوة عربية بالهيل والزعفران تقدم مع التمر",
+    "description": "قهوة عربية بالهيل والزعفران تقدم مع التمر",
+    "price": 20,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-iced-latte",
+    "slug": "iced-latte",
+    "category_id": "c3",
+    "name": "آيس لاتيه",
+    "short_description": "إسبريسو على الثلج مع حليب بارد",
+    "description": "إسبريسو على الثلج مع حليب بارد",
+    "price": 25,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-iced-spanish-latte",
+    "slug": "iced-spanish-latte",
+    "category_id": "c3",
+    "name": "آيس سبانش لاتيه",
+    "short_description": "السبانش لاتيه الخاص بنا مع الثلج",
+    "description": "السبانش لاتيه الخاص بنا مع الثلج",
+    "price": 28,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-cold-brew",
+    "slug": "cold-brew",
+    "category_id": "c3",
+    "name": "كولد برو",
+    "short_description": "منقوع لمدة ١٨ ساعة، ناعم وقليل الحموضة",
+    "description": "منقوع لمدة ١٨ ساعة، ناعم وقليل الحموضة",
+    "price": 24,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-karak-chai",
+    "slug": "karak-chai",
+    "category_id": "c4",
+    "name": "شاي كرك",
+    "short_description": "شاي أسود قوي مع الحليب والهيل",
+    "description": "شاي أسود قوي مع الحليب والهيل",
+    "price": 15,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-moroccan-mint-tea",
+    "slug": "moroccan-mint-tea",
+    "category_id": "c4",
+    "name": "شاي مغربي بالنعناع",
+    "short_description": "شاي أخضر بالنعناع الطازج، محلى قليلاً",
+    "description": "شاي أخضر بالنعناع الطازج، محلى قليلاً",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-orange-juice",
+    "slug": "orange-juice",
+    "category_id": "c5",
+    "name": "برتقال طازج",
+    "short_description": "يعصر عند الطلب",
+    "description": "يعصر عند الطلب",
+    "price": 22,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-lemon-mint",
+    "slug": "lemon-mint",
+    "category_id": "c5",
+    "name": "ليمون بالنعناع",
+    "short_description": "ليمون ونعناع طازج مع ثلج مجروش",
+    "description": "ليمون ونعناع طازج مع ثلج مجروش",
+    "price": 20,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegan"
+    ],
+    "allergens": [],
+    "media": []
+   },
+   {
+    "id": "p-avocado-date-shake",
+    "slug": "avocado-date-shake",
+    "category_id": "c5",
+    "name": "شيك أفوكادو بالتمر",
+    "short_description": "أفوكادو وتمر مجهول وحليب وعسل",
+    "description": "أفوكادو وتمر مجهول وحليب وعسل",
+    "price": 32,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-club-sandwich",
+    "slug": "club-sandwich",
+    "category_id": "c6",
+    "name": "كلوب ساندويتش",
+    "short_description": "دجاج وديك رومي وبيض وجبن على خبز محمص",
+    "description": "دجاج وديك رومي وبيض وجبن على خبز محمص",
+    "price": 44,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "gluten",
+     "eggs",
+     "milk",
+     "mustard"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-halloumi-pesto-panini",
+    "slug": "halloumi-pesto-panini",
+    "category_id": "c6",
+    "name": "بانيني حلوم بالبيستو",
+    "short_description": "حلوم وبيستو الريحان والفلفل المشوي",
+    "description": "حلوم وبيستو الريحان والفلفل المشوي",
+    "price": 38,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "contains_nuts"
+    ],
+    "allergens": [
+     "gluten",
+     "milk",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-chicken-shawarma-wrap",
+    "slug": "chicken-shawarma-wrap",
+    "category_id": "c6",
+    "name": "شاورما دجاج",
+    "short_description": "دجاج متبل مع صلصة الثوم والمخلل",
+    "description": "دجاج متبل مع صلصة الثوم والمخلل",
+    "price": 36,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [],
+    "allergens": [
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-grilled-chicken-platter",
+    "slug": "grilled-chicken-platter",
+    "category_id": "c7",
+    "name": "طبق دجاج مشوي",
+    "short_description": "نصف دجاجة مع صلصة الثوم والبطاطا والسلطة",
+    "description": "نصف دجاجة مع صلصة الثوم والبطاطا والسلطة",
+    "price": 68,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "gluten_free"
+    ],
+    "allergens": [
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-salmon-freekeh",
+    "slug": "salmon-freekeh",
+    "category_id": "c7",
+    "name": "سلمون مع الفريكة",
+    "short_description": "سلمون مشوي مع فريكة مدخنة وصلصة الليمون والأعشاب",
+    "description": "سلمون مشوي مع فريكة مدخنة وصلصة الليمون والأعشاب",
+    "price": 89,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [],
+    "allergens": [
+     "fish",
+     "gluten"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-mushroom-risotto",
+    "slug": "mushroom-risotto",
+    "category_id": "c7",
+    "name": "ريزوتو الفطر",
+    "short_description": "أرز أربوريو مع الفطر البري والبارميزان",
+    "description": "أرز أربوريو مع الفطر البري والبارميزان",
+    "price": 62,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian",
+     "gluten_free"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-kunafa",
+    "slug": "kunafa",
+    "category_id": "c8",
+    "name": "كنافة",
+    "short_description": "كنافة بالجبن الساخن مع القطر وماء الزهر والفستق",
+    "description": "كنافة بالجبن الساخن مع القطر وماء الزهر والفستق",
+    "price": 34,
+    "is_available": false,
+    "is_featured": true,
+    "labels": [
+     "contains_nuts",
+     "signature"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-chocolate-cake",
+    "slug": "chocolate-cake",
+    "category_id": "c8",
+    "name": "كيك الشوكولاتة",
+    "short_description": "طبقات من كيك الشوكولاتة الداكنة والغاناش",
+    "description": "طبقات من كيك الشوكولاتة الداكنة والغاناش",
+    "price": 34,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-pistachio-cheesecake",
+    "slug": "pistachio-cheesecake",
+    "category_id": "c8",
+    "name": "تشيز كيك الفستق",
+    "short_description": "تشيز كيك مخبوز مع كريمة الفستق",
+    "description": "تشيز كيك مخبوز مع كريمة الفستق",
+    "price": 36,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-umm-ali",
+    "slug": "umm-ali",
+    "category_id": "c8",
+    "name": "أم علي",
+    "short_description": "عجينة مخبوزة بالحليب والمكسرات والزبيب",
+    "description": "عجينة مخبوزة بالحليب والمكسرات والزبيب",
+    "price": 30,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "contains_nuts"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "tree_nuts"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-butter-croissant",
+    "slug": "butter-croissant",
+    "category_id": "c9",
+    "name": "كرواسون بالزبدة",
+    "short_description": "مصنوع بالزبدة الفرنسية ويخبز كل صباح",
+    "description": "مصنوع بالزبدة الفرنسية ويخبز كل صباح",
+    "price": 14,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "eggs"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-zaatar-croissant",
+    "slug": "zaatar-croissant",
+    "category_id": "c9",
+    "name": "كرواسون بالزعتر",
+    "short_description": "كرواسون بالزبدة مع الزعتر وزيت الزيتون",
+    "description": "كرواسون بالزبدة مع الزعتر وزيت الزيتون",
+    "price": 16,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk",
+     "gluten",
+     "sesame"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-date-maamoul",
+    "slug": "date-maamoul",
+    "category_id": "c9",
+    "name": "معمول بالتمر (٣ قطع)",
+    "short_description": "معمول السميد المحشو بالتمر",
+    "description": "معمول السميد المحشو بالتمر",
+    "price": 18,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "gluten",
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-festive-hot-chocolate",
+    "slug": "festive-hot-chocolate",
+    "category_id": "c10",
+    "name": "هوت شوكليت الموسم",
+    "short_description": "شوكولاتة داكنة مع القرفة والكريمة المخفوقة",
+    "description": "شوكولاتة داكنة مع القرفة والكريمة المخفوقة",
+    "price": 28,
+    "is_available": true,
+    "is_featured": true,
+    "labels": [
+     "vegetarian"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   },
+   {
+    "id": "p-saffron-latte",
+    "slug": "saffron-latte",
+    "category_id": "c10",
+    "name": "لاتيه بالزعفران",
+    "short_description": "إسبريسو مع الحليب والزعفران ولمسة من الورد",
+    "description": "إسبريسو مع الحليب والزعفران ولمسة من الورد",
+    "price": 29,
+    "is_available": true,
+    "is_featured": false,
+    "labels": [
+     "signature"
+    ],
+    "allergens": [
+     "milk"
+    ],
+    "media": []
+   }
+  ],
+  "labels": {
+   "vegetarian": {
+    "name": "نباتي",
+    "icon": "leaf"
+   },
+   "vegan": {
+    "name": "نباتي صرف",
+    "icon": "sprout"
+   },
+   "gluten_free": {
+    "name": "خالٍ من الغلوتين",
+    "icon": "wheat-off"
+   },
+   "contains_nuts": {
+    "name": "يحتوي على مكسرات",
+    "icon": "nut"
+   },
+   "spicy": {
+    "name": "حار",
+    "icon": "flame"
+   },
+   "signature": {
+    "name": "طبق مميز",
+    "icon": "sparkles"
+   }
+  },
+  "allergens": {
+   "gluten": "الغلوتين",
+   "milk": "الحليب",
+   "eggs": "البيض",
+   "tree_nuts": "المكسرات",
+   "sesame": "السمسم",
+   "fish": "السمك",
+   "mustard": "الخردل"
+  },
+  "next_change": null
+ }
+}

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Only scan app code for class names (docs and skills contain example snippets). */
+@source not "../../docs";
+@source not "../../.claude";
+@source not "../../supabase";
+@source not "../../scripts";
+@source not "../../test";
+@source not "../../.next";
+@source not "../../node_modules";
+@import "./styles/tokens.css";
+@import "./styles/motion.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+
+  --font-display: var(--font-display-family);
+  --font-sans: var(--font-body-family);
+
+  --radius-card: 16px;
+  --radius-tile: 14px;
+  --radius-control: 12px;
+
+  --shadow-raised: 0 1px 2px rgb(8 42 31 / 0.06), 0 12px 32px rgb(8 42 31 / 0.14);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body-family);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :lang(ar) body {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display-family);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 {
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--gold-soft); color: var(--text); }
+  button, [role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  img { user-select: none; }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility press {
+  transition: transform var(--dur-press) var(--ease-out);
+  &:active { transform: scale(0.97); }
+}
+@utility gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}

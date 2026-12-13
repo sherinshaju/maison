@@ -1,0 +1,108 @@
+import type { Locale } from './config';
+
+// Customer-facing strings (maison-content). Arabic: [AR-REVIEW] by MSM before launch.
+const en = {
+  brand: { name: 'Maison Samira Maatouk', short: 'Maison', tagline: 'The Art of the Blend', kind: 'Restaurant & Café' },
+  menu: {
+    language: 'العربية',
+    languageLabel: 'Switch to Arabic',
+    branchInfo: 'Branch information',
+    offers: 'Offers',
+    favourites: 'Our favourites',
+    categories: 'Menu',
+    allItems: 'Full menu',
+    soldOut: 'Sold out',
+    featured: 'Favourite',
+    viewDetails: 'View details',
+    terms: 'Terms',
+    termsTitle: 'Offer terms',
+    allergens: 'Allergens',
+    noAllergens: 'No allergens listed. Please ask our team if you have an allergy.',
+    allergyNote: 'Please tell our team about any allergies before you order.',
+    included: 'Included in this offer',
+    endsOn: 'Ends',
+    reviewTitle: 'Enjoyed your visit?',
+    reviewBody: 'Tell others about it on Google.',
+    reviewCta: 'Review us on Google',
+    call: 'Call',
+    directions: 'Directions',
+    hours: 'Opening hours',
+    address: 'Address',
+    pricesNote: 'Prices in AED, including VAT.',
+    privacy: 'Privacy',
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+    slide: 'Slide',
+    of: 'of',
+    playVideo: 'Play video',
+    photo: 'Photo',
+    unavailableTitle: 'This menu isn’t available right now',
+    unavailableBody: 'Please ask our team for a printed menu.',
+    errorTitle: 'The menu didn’t load',
+    errorBody: 'Check your connection and try again.',
+    retry: 'Try again',
+    labels: 'Dietary information',
+  },
+  offerTypes: {
+    percentage: 'Discount', fixed_amount: 'Discount', bogo: 'Buy one, get one', combo: 'Combo',
+    special_menu: 'Special menu', festive: 'Seasonal', announcement: 'News', custom: 'Offer',
+  },
+};
+
+export type Dictionary = typeof en;
+
+const ar: Dictionary = {
+  brand: { name: 'ميزون سميرة معتوق', short: 'ميزون', tagline: 'فن المزج', kind: 'مطعم ومقهى' },
+  menu: {
+    language: 'English',
+    languageLabel: 'التبديل إلى الإنجليزية',
+    branchInfo: 'معلومات الفرع',
+    offers: 'العروض',
+    favourites: 'المفضلة لدينا',
+    categories: 'القائمة',
+    allItems: 'القائمة الكاملة',
+    soldOut: 'نفدت الكمية',
+    featured: 'مفضّل',
+    viewDetails: 'عرض التفاصيل',
+    terms: 'الشروط',
+    termsTitle: 'شروط العرض',
+    allergens: 'مسببات الحساسية',
+    noAllergens: 'لا توجد مسببات حساسية مدرجة. يرجى سؤال فريقنا إذا كانت لديك حساسية.',
+    allergyNote: 'يرجى إبلاغ فريقنا بأي حساسية قبل الطلب.',
+    included: 'يشمل هذا العرض',
+    endsOn: 'ينتهي',
+    reviewTitle: 'هل استمتعت بزيارتك؟',
+    reviewBody: 'شارك تجربتك على Google.',
+    reviewCta: 'قيّمنا على Google',
+    call: 'اتصال',
+    directions: 'الاتجاهات',
+    hours: 'ساعات العمل',
+    address: 'العنوان',
+    pricesNote: 'الأسعار بالدرهم الإماراتي وتشمل ضريبة القيمة المضافة.',
+    privacy: 'الخصوصية',
+    close: 'إغلاق',
+    previous: 'السابق',
+    next: 'التالي',
+    slide: 'شريحة',
+    of: 'من',
+    playVideo: 'تشغيل الفيديو',
+    photo: 'صورة',
+    unavailableTitle: 'هذه القائمة غير متاحة حاليًا',
+    unavailableBody: 'يرجى طلب القائمة المطبوعة من فريقنا.',
+    errorTitle: 'تعذّر تحميل القائمة',
+    errorBody: 'تحقق من اتصالك وحاول مرة أخرى.',
+    retry: 'حاول مرة أخرى',
+    labels: 'معلومات غذائية',
+  },
+  offerTypes: {
+    percentage: 'خصم', fixed_amount: 'خصم', bogo: 'اشترِ واحدًا واحصل على الثاني', combo: 'وجبة مجمّعة',
+    special_menu: 'قائمة خاصة', festive: 'موسمي', announcement: 'جديد', custom: 'عرض',
+  },
+};
+
+const dictionaries: Record<Locale, Dictionary> = { en, ar };
+
+export function getDictionary(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}

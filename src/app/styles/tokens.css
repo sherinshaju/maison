@@ -1,0 +1,46 @@
+/* MSM brand tokens — the only place raw colours live (maison-ui-design Step 2). */
+:root {
+  --brand: #0e3b2c;
+  --brand-deep: #082a1f;
+  --brand-contrast: #f7f1e6;
+  --gold: #b8914f;
+  --gold-soft: #eadcc0;
+  --bg: #f7f1e6;
+  --surface: #fffcf6;
+  --surface-muted: #efe6d6;
+  --text: #1c2420;
+  --muted: #5e6a63;
+  --border: #e4d9c6;
+  --success: #1e7a46;
+  --success-bg: #e3f2e8;
+  --warning: #8a5a00;
+  --warning-bg: #fbf0d9;
+  --danger: #a8261b;
+  --danger-bg: #fbe9e6;
+  --dir: 1;
+  color-scheme: light;
+}
+
+[dir="rtl"] { --dir: -1; }
+
+[data-theme="dark"] {
+  --brand: #7fb89c;
+  --brand-deep: #06150f;
+  --brand-contrast: #06150f;
+  --gold: #d4b072;
+  --gold-soft: #3a3020;
+  --bg: #0f1412;
+  --surface: #161c19;
+  --surface-muted: #1f2622;
+  --text: #f1ece2;
+  --muted: #a7b0aa;
+  --border: #2a322e;
+  --success-bg: #12301f;
+  --warning-bg: #33280f;
+  --danger-bg: #3a1714;
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root { --border: #b9ab92; --muted: #444d47; }
+}
