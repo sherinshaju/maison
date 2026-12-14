@@ -1,7 +1,7 @@
 'use server';
 
 import { requirePermission } from '@/lib/auth/guard';
-import { check, runAction, validate } from '@/lib/actions';
+import { runAction, validate } from '@/lib/actions';
 import { refreshAdmin } from '@/lib/cache/revalidate';
 import { AppError } from '@/lib/errors';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -77,21 +77,27 @@ export async function addUser(input: AddUserForm) {
   });
 }
 
-/** Gives someone a new temporary password (e.g. they forgot theirs); they must change it on next sign-in. */
+/**
+ * Gives someone a new temporary password (e.g. they forgot theirs) through `public.admin_set_temp_password`
+ * (migration 0012): signs them out everywhere and makes them choose their own at next sign-in.
+ */
 export async function setTemporaryPassword(input: { userId: string; password: string }) {
   return runAction(async () => {
     const user = await requirePermission('users.manage');
     const data = await validate(tempPasswordSchema, input);
-    if (data.userId === user.id) throw new AppError('FORBIDDEN', 'Change your own password from your account menu instead.');
-    const admin = createAdminClient();
-    if (!admin) throw new AppError('FORBIDDEN', MANUAL_INVITE);
+    if (data.userId === user.id) throw new AppError('FORBIDDEN', 'Change your own password from the sign-in page’s “Forgot your password?” link instead.');
     const supabase = await createClient();
-    // Confirms the caller can see this person (RLS) before touching their sign-in.
-    const target = check(await supabase.from('profiles').select('user_id').eq('user_id', data.userId).maybeSingle());
-    if (!target) throw new AppError('NOT_FOUND');
-    const { error } = await admin.auth.admin.updateUserById(data.userId, { password: data.password });
-    if (error) throw new AppError('UNEXPECTED', 'The password couldn’t be changed. Try again.', { cause: error });
-    check(await supabase.from('profiles').update({ must_change_password: true }).eq('user_id', data.userId));
+    const { error } = await supabase.rpc('admin_set_temp_password', { p_user_id: data.userId, p_password: data.password });
+    if (error) {
+      const reason = error.message ?? '';
+      if (reason === 'forbidden' || reason === 'self') throw new AppError('FORBIDDEN', 'You can’t reset this person’s password. Ask a Super Admin.');
+      if (reason === 'not_found') throw new AppError('NOT_FOUND');
+      if (reason === 'weak_password') throw new AppError('VALIDATION', 'Use a stronger password.', { fieldErrors: { password: 'Use at least 10 characters' } });
+      if (error.code === 'PGRST202') {
+        throw new AppError('UNEXPECTED', 'The database needs an update first: run migration 0012 in the Supabase SQL Editor, then try again.', { cause: error });
+      }
+      throw new AppError('UNEXPECTED', 'The password couldn’t be changed. Try again.', { cause: error });
+    }
     refreshAdmin();
     return null;
   }, 'Temporary password set.');

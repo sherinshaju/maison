@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import type { RoleRow, UserRow } from '../types';
 import { EditUserDialog } from './EditUserDialog';
 import { AddUserDialog } from './AddUserDialog';
+import { TempPasswordDialog } from './TempPasswordDialog';
 
 type Props = { users: UserRow[]; roles: RoleRow[]; branches: PickerBranch[]; currentUserId: string; canInvite: boolean };
 
@@ -17,6 +18,7 @@ export function UsersList({ users, roles, branches, currentUserId, canInvite }: 
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<UserRow | null>(null);
   const [adding, setAdding] = useState(false);
+  const [resetting, setResetting] = useState<UserRow | null>(null);
   const roleById = useMemo(() => new Map(roles.map((r) => [r.id, r])), [roles]);
   const branchName = useMemo(() => new Map(branches.map((b) => [b.id, b.name])), [branches]);
 
@@ -71,8 +73,10 @@ export function UsersList({ users, roles, branches, currentUserId, canInvite }: 
       )}
 
       {editing ? (
-        <EditUserDialog key={editing.id} person={editing} isSelf={editing.id === currentUserId} roles={roles} branches={branches} onClose={() => setEditing(null)} />
+        <EditUserDialog key={editing.id} person={editing} isSelf={editing.id === currentUserId} roles={roles} branches={branches} onClose={() => setEditing(null)}
+          onResetPassword={() => { setResetting(editing); setEditing(null); }} />
       ) : null}
+      {resetting ? <TempPasswordDialog key={resetting.id} person={resetting} onClose={() => setResetting(null)} /> : null}
       {adding ? <AddUserDialog canInvite={canInvite} roles={roles} branches={branches} onClose={() => setAdding(false)} /> : null}
     </div>
   );

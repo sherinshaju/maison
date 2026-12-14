@@ -2,6 +2,7 @@
 
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { KeyRound } from 'lucide-react';
 import { Dialog } from '@/components/admin/Dialog';
 import type { PickerBranch } from '@/components/admin/BranchPicker';
 import { Field, Input } from '@/components/admin/Field';
@@ -13,9 +14,9 @@ import { editUserSchema, type EditUserForm } from '../schemas';
 import type { RoleRow, UserRow } from '../types';
 import { RoleFields } from './RoleFields';
 
-type Props = { person: UserRow; isSelf: boolean; roles: RoleRow[]; branches: PickerBranch[]; onClose: () => void };
+type Props = { person: UserRow; isSelf: boolean; roles: RoleRow[]; branches: PickerBranch[]; onClose: () => void; onResetPassword: () => void };
 
-export function EditUserDialog({ person, isSelf, roles, branches, onClose }: Props) {
+export function EditUserDialog({ person, isSelf, roles, branches, onClose, onResetPassword }: Props) {
   const role = roles.find((r) => r.id === person.roleId);
   const { register, handleSubmit, control, setValue, setError, formState: { errors } } = useForm<EditUserForm>({
     resolver: yupResolver(editUserSchema),
@@ -59,6 +60,17 @@ export function EditUserDialog({ person, isSelf, roles, branches, onClose }: Pro
               onCheckedChange={(on) => field.onChange(on ? 'active' : 'disabled')} />
           </div>
         )} />
+        {isSelf ? null : (
+          <div className="flex flex-col gap-3 rounded-[var(--radius-tile)] border border-line p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-medium">Password</p>
+              <p className="text-[13px] text-muted">Forgot it? Give them a temporary one; they choose their own at next sign-in.</p>
+            </div>
+            <Button variant="secondary" onClick={onResetPassword} disabled={save.pending} icon={<KeyRound className="size-4" aria-hidden />}>
+              Set new temporary password
+            </Button>
+          </div>
+        )}
         <button type="submit" hidden />
       </form>
     </Dialog>

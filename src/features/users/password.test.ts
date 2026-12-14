@@ -41,3 +41,12 @@ describe('addUserSchema', () => {
     await expect(addUserSchema.validate({ ...base, roleScope: 'branch', method: 'email' })).rejects.toThrow(/at least one branch/);
   });
 });
+
+describe('tempPasswordSchema', () => {
+  it('accepts a generated password and rejects a weak one', async () => {
+    const { tempPasswordSchema } = await import('./schemas');
+    const userId = '7d3c1f4e-2b4a-4c1d-9a2f-1e5b6c7d8e9f';
+    await expect(tempPasswordSchema.validate({ userId, password: generateTempPassword() })).resolves.toBeTruthy();
+    await expect(tempPasswordSchema.validate({ userId, password: 'abc' })).rejects.toThrow(/10 characters/);
+  });
+});
