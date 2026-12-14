@@ -30,6 +30,7 @@ Detailed rules live in the project skills; this plan names the decisions and the
 | D15 | Analytics | First-party events in Postgres, daily rollups; no third-party trackers, no cookies | Decided |
 | D16 | QR codes | Generated server-side on demand from the permanent URL (PNG, SVG, print PDF); never encodes anything else | Decided |
 | D17 | Admin auth | Email + password only, invite-only (no public sign-up); no two-step sign-in (owner decision 13 Dec 2026, migration 0008) | Decided |
+| D18 | Adding admin users | Admins with `users.manage` add people with any role (Super Admin only by a Super Admin) and a temporary password from the Users screen, through `public.admin_create_user` (migration 0010): one transaction, permission and branch checks inside, no secret key on the app server. They must choose their own password on first sign-in (`/admin/set-password`, migration 0009). Email invites remain optional and need `SUPABASE_SECRET_KEY` plus SMTP (owner decision 14 Dec 2026) | Decided |
 | D18 | Display-only offers | Offers never change product prices in v1 | Decided (spec §8.3) |
 
 ---
@@ -256,7 +257,7 @@ Every mutation function checks `private.has_permission` and `private.can_access_
 
 ## 9. Authentication and permissions
 
-- **Login:** Supabase Auth email + password at `/admin/login`; sign-ups disabled; users created by Super Admin invite (server route with the secret key) which sets `user_roles`/`user_branches`. TOTP MFA required for Super Admin (redirect to `/admin/mfa`), optional for others.
+- **Login:** Supabase Auth email + password at `/admin/login`; sign-ups disabled; users added from Admin › Users with a temporary password via `public.admin_create_user` (D18), or by email invite when the secret key is configured; both set `user_roles`/`user_branches` and force a new password on first sign-in. TOTP MFA required for Super Admin (redirect to `/admin/mfa`), optional for others.
 - **Guards:** `src/proxy.ts` redirects unauthenticated `/admin/*` requests; the dashboard layout loads the user's permissions and branches once per request; every route handler/server action calls `requirePermission(key)` and `assertBranchAccess(branchId)` (`lib/auth/permissions.ts`); RLS enforces the same in the database.
 - **Default role → permission matrix** (Super Admin can edit; seeds in a migration):
 

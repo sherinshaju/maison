@@ -1,26 +1,30 @@
-import type { ReactNode } from 'react';
-import { BrandLockup } from '@/components/brand/Monogram';
+import type { CSSProperties, ReactNode } from 'react';
+import { BrandLockup, Monogram } from '@/components/brand/Monogram';
+import { fontStyle } from '@/lib/fonts';
 
-/** Frame for sign-in, MFA and password screens. */
+/**
+ * Frame for sign-in, MFA and password screens: the brand on a deep green field with the arch
+ * motif, and one cream card holding the form. These screens use the brand display face
+ * (the dashboard itself stays in one plain family).
+ */
 export function AuthCard({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
-    <main id="admin-main" className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-brand to-brand-deep p-12 text-brand-contrast lg:flex">
-        <BrandLockup name="Maison Samira Maatouk" tagline="The Art of the Blend" size="lg" className="items-start text-start" />
-        <div>
-          <p className="max-w-md font-display text-[34px] leading-tight">One menu for every branch, kept right from one place.</p>
-          <p className="mt-3 max-w-md text-brand-contrast/70">Products, prices, offers and QR codes for all seven branches.</p>
-        </div>
-      </div>
-      <div className="flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-sm">
-          <div className="mb-8 rounded-[var(--radius-card)] bg-brand px-6 py-6 lg:hidden">
-            <BrandLockup name="Maison Samira Maatouk" tagline="Menu admin" size="sm" />
-          </div>
-          <h1 className="text-[32px]">{title}</h1>
-          {description ? <p className="mt-1 text-muted">{description}</p> : null}
+    <main
+      id="admin-main"
+      style={fontStyle('en', 'brand') as CSSProperties}
+      className="on-dark relative isolate grid min-h-dvh place-items-center overflow-hidden bg-brand-deep px-4 py-10 text-brand-contrast"
+    >
+      <Monogram className="pointer-events-none absolute -bottom-[18vh] start-1/2 -z-10 h-[120vh] w-auto -translate-x-1/2 opacity-[0.06]" />
+      <div className="w-full max-w-[440px]">
+        <BrandLockup name="Maison Samira Maatouk" tagline="Menu admin" size="md" className="animate-fade" />
+        <div className="on-light animate-rise mt-8 rounded-[20px] bg-surface p-6 text-ink shadow-[var(--shadow-raised)] sm:p-9">
+          <h1 className="text-[30px]">{title}</h1>
+          {description ? <p className="mt-1.5 text-muted">{description}</p> : null}
           <div className="mt-6">{children}</div>
         </div>
+        <p className="mx-auto mt-7 max-w-[34ch] text-center text-[13px] text-brand-contrast/65">
+          One menu for every branch, kept right from one place.
+        </p>
       </div>
     </main>
   );

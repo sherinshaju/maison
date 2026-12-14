@@ -44,7 +44,7 @@ export function BranchSheet() {
   return (
     <Sheet open={sheet?.kind === 'branch'} onOpenChange={(o) => !o && close()} title={data.branch.name}
       description={t.menu.branchInfo} closeLabel={t.menu.close} dir={data.locale === 'ar' ? 'rtl' : 'ltr'}>
-      <div className="px-5 pt-4"><BranchDetails /></div>
+      <div className="mx-5 mt-3 border-t border-line pt-5 text-[15px]"><BranchDetails /></div>
     </Sheet>
   );
 }
@@ -54,13 +54,13 @@ export function ReviewCard() {
   const { data, t, track } = useMenu();
   if (!data.branch.review_url) return null;
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+    <section data-reveal="" className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-16">
       <div className="flex flex-col items-start gap-4 rounded-[var(--radius-card)] border border-gold/40 bg-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <div className="flex gap-0.5 text-gold" aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-[18px] fill-current" />)}
           </div>
-          <h2 className="mt-2 text-[24px]">{t.menu.reviewTitle}</h2>
+          <h2 className="mt-2 text-[26px]">{t.menu.reviewTitle}</h2>
           <p className="text-muted">{t.menu.reviewBody}</p>
         </div>
         <a href={data.branch.review_url} target="_blank" rel="noopener noreferrer" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}
@@ -75,7 +75,7 @@ export function ReviewCard() {
 export function MenuFooter() {
   const { data, t } = useMenu();
   return (
-    <footer className="mt-10 bg-brand text-brand-contrast">
+    <footer className="on-dark mt-12 bg-brand text-brand-contrast lg:mt-16">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6">
         <div>
           <h2 className="text-[22px] text-brand-contrast">{data.branch.name}</h2>
@@ -87,7 +87,7 @@ export function MenuFooter() {
           <BrandLockup name={t.brand.name} tagline={t.brand.tagline} size="sm" />
           <div className="text-center text-[13px] text-brand-contrast/70 sm:text-end">
             <p>{t.menu.pricesNote}</p>
-            <a href={data.locale === 'ar' ? '/ar/privacy' : '/privacy'} className="mt-1 inline-block underline underline-offset-4">{t.menu.privacy}</a>
+            <a href={data.locale === 'ar' ? '/ar/privacy' : '/privacy'} className="inline-flex min-h-11 items-center underline underline-offset-4">{t.menu.privacy}</a>
           </div>
         </div>
       </div>

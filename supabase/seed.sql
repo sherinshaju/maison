@@ -10,7 +10,7 @@ insert into public.permissions (key, label, group_name, sort_order) values
   ('offers.manage_global', 'Manage all offers', 'Promotions', 30), ('offers.manage_branch', 'Manage branch offers', 'Promotions', 31),
   ('banners.manage_global', 'Manage all banners', 'Promotions', 32), ('banners.manage_branch', 'Manage branch banners', 'Promotions', 33),
   ('branches.manage', 'Manage branches', 'Branches', 40), ('branches.edit_contact', 'Edit branch contact and review link', 'Branches', 41),
-  ('qr.manage', 'Manage QR codes', 'Branches', 42), ('analytics.view_all', 'View all analytics', 'Insights', 50),
+  ('qr.view', 'View and download QR codes', 'Branches', 41), ('qr.manage', 'Manage QR codes', 'Branches', 42), ('analytics.view_all', 'View all analytics', 'Insights', 50),
   ('analytics.view_branch', 'View branch analytics', 'Insights', 51), ('audit.view', 'View audit log', 'Insights', 52),
   ('users.manage', 'Manage users and roles', 'Admin', 60), ('settings.manage', 'Manage settings', 'Admin', 61)
 on conflict (key) do update set label = excluded.label, group_name = excluded.group_name, sort_order = excluded.sort_order;
@@ -30,9 +30,9 @@ insert into public.role_permissions (role_id, permission_key)
 select r.id, k from public.roles r, unnest(case r.key
   when 'menu_manager' then array['products.manage', 'categories.manage', 'media.manage', 'pricing.edit_default',
     'pricing.edit_branch', 'availability.edit', 'offers.manage_global', 'offers.manage_branch', 'banners.manage_global',
-    'banners.manage_branch', 'analytics.view_all', 'analytics.view_branch', 'audit.view']
+    'banners.manage_branch', 'analytics.view_all', 'analytics.view_branch', 'audit.view', 'qr.view']
   when 'branch_manager' then array['pricing.edit_branch', 'availability.edit', 'offers.manage_branch',
-    'banners.manage_branch', 'branches.edit_contact', 'analytics.view_branch']
+    'banners.manage_branch', 'branches.edit_contact', 'analytics.view_branch', 'qr.view']
   when 'staff' then array['availability.edit']
   else array[]::text[] end) k
 where r.key in ('menu_manager', 'branch_manager', 'staff')

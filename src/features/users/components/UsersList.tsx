@@ -8,7 +8,7 @@ import type { PickerBranch } from '@/components/admin/BranchPicker';
 import { Button } from '@/components/ui/Button';
 import type { RoleRow, UserRow } from '../types';
 import { EditUserDialog } from './EditUserDialog';
-import { InviteUserDialog } from './InviteUserDialog';
+import { AddUserDialog } from './AddUserDialog';
 
 type Props = { users: UserRow[]; roles: RoleRow[]; branches: PickerBranch[]; currentUserId: string; canInvite: boolean };
 
@@ -16,7 +16,7 @@ type Props = { users: UserRow[]; roles: RoleRow[]; branches: PickerBranch[]; cur
 export function UsersList({ users, roles, branches, currentUserId, canInvite }: Props) {
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<UserRow | null>(null);
-  const [inviting, setInviting] = useState(false);
+  const [adding, setAdding] = useState(false);
   const roleById = useMemo(() => new Map(roles.map((r) => [r.id, r])), [roles]);
   const branchName = useMemo(() => new Map(branches.map((b) => [b.id, b.name])), [branches]);
 
@@ -33,7 +33,7 @@ export function UsersList({ users, roles, branches, currentUserId, canInvite }: 
           <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
           <Input type="search" placeholder="Search name, email or role" value={query} onChange={(e) => setQuery(e.target.value)} className="ps-10" />
         </label>
-        <Button onClick={() => setInviting(true)} icon={<UserPlus className="size-4" aria-hidden />}>Invite user</Button>
+        <Button onClick={() => setAdding(true)} icon={<UserPlus className="size-4" aria-hidden />}>Add user</Button>
       </div>
 
       {shown.length ? (
@@ -67,13 +67,13 @@ export function UsersList({ users, roles, branches, currentUserId, canInvite }: 
         </ul>
       ) : (
         <EmptyState icon={Users} title={users.length ? 'Nobody matches' : 'No users yet'}
-          body={users.length ? 'Try another name, email or role.' : 'Invite your team so they can manage menus.'} />
+          body={users.length ? 'Try another name, email or role.' : 'Add your team so they can manage menus.'} />
       )}
 
       {editing ? (
         <EditUserDialog key={editing.id} person={editing} isSelf={editing.id === currentUserId} roles={roles} branches={branches} onClose={() => setEditing(null)} />
       ) : null}
-      {inviting ? <InviteUserDialog canInvite={canInvite} roles={roles} branches={branches} onClose={() => setInviting(false)} /> : null}
+      {adding ? <AddUserDialog canInvite={canInvite} roles={roles} branches={branches} onClose={() => setAdding(false)} /> : null}
     </div>
   );
 }

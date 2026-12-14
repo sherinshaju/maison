@@ -8,6 +8,7 @@ import { formatAED } from '@/lib/format/money';
 import { relativeFromNow } from '@/lib/format/date';
 import { mediaUrl } from '@/lib/media';
 import type { AdminUser } from '@/lib/auth/session';
+import { canEditAvailability, canOpenBranchMenu, canSeeAnalytics, canSeeCatalogue, canSeePromotions, canViewQr } from '@/features/admin-shell/access';
 import { getDashboard } from '../api/getDashboard';
 
 const entityLabel: Record<string, string> = {
@@ -26,8 +27,22 @@ function describe(r: { action: string; entity_type: string; new_values: Record<s
   return `${entityLabel[r.entity_type] ?? r.entity_type} ${r.action === 'insert' ? 'created' : r.action === 'delete' ? 'deleted' : 'edited'}`;
 }
 
+const TILE = 'flex min-h-11 flex-col items-center justify-center gap-1 rounded-lg py-1.5 hover:bg-surface-muted';
+
+/** A product card links to its editor only for people who can edit products. */
+function ProductLink({ href, children }: { href: string | null; children: React.ReactNode }) {
+  return href ? <Link href={href} className="group block">{children}</Link> : <div className="block">{children}</div>;
+}
+
 export async function Dashboard({ user }: { user: AdminUser }) {
   const d = await getDashboard(user);
+  const p = user.permissions;
+  // Only what this role can act on: every card and link leads somewhere they're allowed to go.
+  const branchLinks = [
+    canOpenBranchMenu(p) ? 'menu' : canEditAvailability(p) ? 'availability' : null,
+    'preview',
+    canViewQr(p) ? 'qr' : null,
+  ].filter(Boolean);
   const first = user.name.split(' ')[0];
   return (
     <>
@@ -40,10 +55,10 @@ export async function Dashboard({ user }: { user: AdminUser }) {
       />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard emphasis icon={UtensilsCrossed} label="Products" value={d.counts.products} hint={`${d.counts.assigned} branch listings`} />
-        <StatCard icon={Layers} label="Active categories" value={d.counts.categories} />
+        {canSeeCatalogue(p) ? <StatCard icon={Layers} label="Active categories" value={d.counts.categories} /> : null}
         <StatCard icon={MapPinned} label="Branches" value={d.counts.branches} hint={`${d.counts.activeBranches} active`} />
-        <StatCard icon={Megaphone} label="Live offers" value={d.counts.offers} hint={`${d.counts.banners} live banners`} />
-        <StatCard icon={ScanLine} label="QR scans (30 days)" value={d.counts.scans ?? '—'} hint={d.counts.scans === null ? 'Not in your role' : undefined} />
+        {canSeePromotions(p) ? <StatCard icon={Megaphone} label="Live offers" value={d.counts.offers} hint={`${d.counts.banners} live banners`} /> : null}
+        {canSeeAnalytics(p) ? <StatCard icon={ScanLine} label="QR scans (30 days)" value={d.counts.scans ?? 0} /> : null}
       </div>
 
       <Panel title={`Branches (${user.branches.length})`} className="mt-6" padded={false}
@@ -58,10 +73,11 @@ export async function Dashboard({ user }: { user: AdminUser }) {
                   <div className="mt-1"><StatusChip status={b.status} /></div>
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-1 border-t border-line pt-2 text-[12px]">
-                <Link href={`/admin/pricing?branch=${b.id}`} className="flex flex-col items-center gap-1 rounded-lg py-1.5 hover:bg-surface-muted"><Pencil className="size-4 text-brand" aria-hidden />Menu</Link>
-                <a href={`/${b.slug}`} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1 rounded-lg py-1.5 hover:bg-surface-muted"><Eye className="size-4 text-brand" aria-hidden />Preview</a>
-                <Link href={`/admin/qr#${b.slug}`} className="flex flex-col items-center gap-1 rounded-lg py-1.5 hover:bg-surface-muted"><QrCode className="size-4 text-brand" aria-hidden />QR</Link>
+              <div className="mt-3 grid auto-cols-fr grid-flow-col gap-1 border-t border-line pt-2 text-[12px]">
+                {branchLinks.includes('menu') ? <Link href={`/admin/pricing?branch=${b.id}`} className={TILE}><Pencil className="size-4 text-brand" aria-hidden />Menu</Link> : null}
+                {branchLinks.includes('availability') ? <Link href={`/admin/availability?branch=${b.id}`} className={TILE}><ToggleRight className="size-4 text-brand" aria-hidden />Sold out</Link> : null}
+                <a href={`/${b.slug}`} target="_blank" rel="noreferrer" className={TILE}><Eye className="size-4 text-brand" aria-hidden />Preview</a>
+                {branchLinks.includes('qr') ? <Link href={`/admin/qr#${b.slug}`} className={TILE}><QrCode className="size-4 text-brand" aria-hidden />QR</Link> : null}
               </div>
             </li>
           ))}
@@ -72,17 +88,17 @@ export async function Dashboard({ user }: { user: AdminUser }) {
         <Panel title="Latest products" padded={false}
           actions={user.permissions.has('products.manage') ? <Link href="/admin/products" className="text-[13px] font-medium text-brand underline-offset-4 hover:underline">All products</Link> : null}>
           <ul className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3">
-            {d.latest.map((p) => {
-              const src = mediaUrl(p.image);
+            {d.latest.map((item) => {
+              const src = mediaUrl(item.image);
               return (
-                <li key={p.id}>
-                  <Link href={user.permissions.has('products.manage') ? `/admin/products/${p.id}` : '#'} className="group block">
+                <li key={item.id}>
+                  <ProductLink href={p.has('products.manage') ? `/admin/products/${item.id}` : null}>
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-tile)] bg-surface-muted">
-                      {src ? <Image src={src} alt="" fill sizes="200px" className="object-cover" unoptimized={!p.image?.path} /> : <div className="grid h-full place-items-center"><Monogram className="h-8 w-7 opacity-40" /></div>}
+                      {src ? <Image src={src} alt="" fill sizes="200px" className="object-cover" unoptimized={!item.image?.path} /> : <div className="grid h-full place-items-center"><Monogram className="h-8 w-7 opacity-40" /></div>}
                     </div>
-                    <p className="mt-2 truncate text-[14px] font-medium group-hover:text-brand">{p.name}</p>
-                    <p className="tabular text-[13px] text-muted">{formatAED(p.price)} {p.status !== 'active' ? <StatusChip status={p.status as 'draft'} /> : null}</p>
-                  </Link>
+                    <p className="mt-2 truncate text-[14px] font-medium group-hover:text-brand">{item.name}</p>
+                    <p className="tabular text-[13px] text-muted">{formatAED(item.price)} {item.status !== 'active' ? <StatusChip status={item.status as 'draft'} /> : null}</p>
+                  </ProductLink>
                 </li>
               );
             })}

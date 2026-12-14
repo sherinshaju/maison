@@ -10,6 +10,8 @@ import { OfferSheet, OffersRow } from './Offers';
 import { Favourites, MenuSections } from './MenuSections';
 import { ProductSheet } from './ProductSheet';
 import { BranchSheet, MenuFooter, ReviewCard } from './BranchInfo';
+import { PhotoViewer } from './PhotoViewer';
+import { RevealObserver } from './RevealObserver';
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -34,7 +36,6 @@ export async function MenuPage({ params, locale }: { params: Promise<{ branch: s
         <CategoryTiles />
         <OffersRow />
         <Favourites />
-        <div className="h-6" aria-hidden />
         <CategoryBar />
         <MenuSections />
         <ReviewCard />
@@ -43,6 +44,8 @@ export async function MenuPage({ params, locale }: { params: Promise<{ branch: s
       <ProductSheet />
       <OfferSheet />
       <BranchSheet />
+      <PhotoViewer />
+      <RevealObserver />
     </MenuProvider>
   );
 }

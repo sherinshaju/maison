@@ -7,7 +7,7 @@ const OTP_TYPES: EmailOtpType[] = ['invite', 'recovery', 'magiclink', 'email', '
 // Turns links from Supabase auth emails into a session:
 //  - PKCE links (?code=…) from password resets started in the browser
 //  - token-hash links (?token_hash=…&type=invite|recovery) — set the Invite and Reset Password
-//    email templates to: {{ .SiteURL }}/admin/auth/callback?token_hash={{ .TokenHash }}&type=invite&next=/admin/reset-password
+//    email templates to: {{ .SiteURL }}/admin/auth/callback?token_hash={{ .TokenHash }}&type=invite&next=/admin/set-password
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
   const nextParam = url.searchParams.get('next') ?? '/admin';

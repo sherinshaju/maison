@@ -3,7 +3,7 @@
 import * as yup from 'yup';
 import sharp from 'sharp';
 import { AppError } from '@/lib/errors';
-import { requirePermission, requireStaff } from '@/lib/auth/guard';
+import { requirePermission } from '@/lib/auth/guard';
 import { check, runAction, validate } from '@/lib/actions';
 import { refreshAdmin, revalidateMenus } from '@/lib/cache/revalidate';
 import { createClient } from '@/lib/supabase/server';
@@ -97,10 +97,10 @@ export async function deleteMedia(id: string) {
   }, 'Deleted.');
 }
 
-/** For the MediaPicker dialog. */
+/** For the MediaPicker dialog: only roles whose forms have a picker (products, categories, offers, banners). */
 export async function searchMedia(input: { type?: 'image' | 'video'; query?: string }) {
   return runAction(async () => {
-    await requireStaff();
+    await requirePermission([...UPLOADERS, 'products.manage', 'categories.manage', 'offers.manage_global', 'banners.manage_global']);
     return listMedia({ type: input.type, query: input.query?.slice(0, 60), limit: 60 });
   });
 }

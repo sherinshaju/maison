@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeAll } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import fixture from '../../../../test/fixtures/menu-fixture.json';
 import { getDictionary } from '@/i18n/dictionaries';
@@ -54,5 +54,38 @@ describe('ProductRow', () => {
     renderRow(ar, 'kunafa');
     expect(screen.getByText('كنافة')).toBeInTheDocument();
     expect(screen.getByText('نفدت الكمية')).toBeInTheDocument();
+  });
+
+  it('ends every row in the same square: photo, or the logo placeholder when there is none', () => {
+    const { container, unmount } = renderRow(en, 'cappuccino');
+    expect(container.querySelector('[data-shared="image"]')).toHaveClass('size-20');
+    unmount();
+    const noPhoto = renderRow(en, 'eggs-benedict');
+    expect(noPhoto.container.querySelector('[data-shared="image"]')).toBeNull();
+    expect(noPhoto.container.querySelector('span[aria-hidden].size-20 svg')).not.toBeNull();
+  });
+
+  it('opens the photo viewer when the photo is held, without also opening the product', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = renderRow(en, 'cappuccino');
+      const photo = container.querySelector('[data-shared="image"]')!;
+      fireEvent.pointerDown(photo, { clientX: 10, clientY: 10 });
+      act(() => { vi.advanceTimersByTime(500); });
+      fireEvent.pointerUp(photo);
+      fireEvent.click(photo);
+      expect(screen.getByTestId('sheet')).toHaveTextContent('photos:p-cappuccino');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('treats a quick tap on the photo as a normal tap on the row', () => {
+    const { container } = renderRow(en, 'cappuccino');
+    const photo = container.querySelector('[data-shared="image"]')!;
+    fireEvent.pointerDown(photo, { clientX: 10, clientY: 10 });
+    fireEvent.pointerUp(photo);
+    fireEvent.click(photo);
+    expect(screen.getByTestId('sheet')).toHaveTextContent('product:p-cappuccino');
   });
 });

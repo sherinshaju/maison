@@ -45,18 +45,19 @@ These skills open with a fixed "Initial Response" line when invoked without a qu
 | `--warning` | `#8A5A00` on `#FBF0D9` | — | Scheduled, custom price |
 | `--danger` | `#A8261B` on `#FBE9E6` | — | Errors, sold out, archived |
 
-- **Type:** one family everywhere for readability (owner's call, 13 Dec 2026): **Inter** for all Latin text, headings and body alike (headings 600, tracking -0.02em); **IBM Plex Sans Arabic** (400–700) for Arabic, since Inter has no Arabic glyphs. Both via `next/font/google` in `src/lib/fonts.ts`; no serif display face. Arabic body ~1 step larger, line-height 1.75. Scale: page title 32/600 display, section title 24/600 display, product name 16/600 body, body 14/400 (1.55), price 15/600 `tabular-nums`, meta 12/500, admin label 13/500.
+- **Type:** display and body are separate (owner's call, 14 Dec 2026, replacing the Inter-only rule of 13 Dec). Display (headings, product names, brand lockup): **Marcellus** (Latin, one weight: never add `font-semibold`) and **Reem Kufi** (Arabic, 500); use the `display` utility or `h1`–`h3`. Body: **Inter** and **IBM Plex Sans Arabic** (400–700). All via `next/font/google` in `src/lib/fonts.ts`; the admin dashboard uses `fontStyle('en', 'plain')` and stays Inter throughout. Arabic body ~1 step larger, line-height 1.75. Scale: hero headline 34 → 60 display, section title 28 → 34 display, product name 17 display, body 14/400 (1.55), price 15/600 `tabular-nums`, meta 12–13/500, admin label 13/500.
+- **Contrast rules (measured 14 Dec 2026):** `--gold` text on `--brand` is 4.28:1, so small text on green uses `--gold-soft` (9.2:1); gold stays for icons, rules and borders. `--gold` on cream is 2.59:1: never use it for text or for an icon that carries meaning on its own. The focus ring is `--brand` on light surfaces and gold on dark ones: put the `on-dark` utility on green containers (and `on-light` on a light card inside one).
 - **Radius:** cards 16px, tiles 14px, images inside cards 12px, buttons and inputs 12px, pills fully rounded.
 - **Shadows:** cards: 1px `--border`, no shadow; elevated (sheets, dialogs, sticky bar, active tile): `0 1px 2px rgb(8 42 31 / .06), 0 12px 32px rgb(8 42 31 / .14)`.
 - **Gold lines:** thin 1px gold rules beside the logo and as section dividers echo the reference; use sparingly (header, section headings, receipts-style terms).
 - **Glass:** sticky category bar: translucent `--bg` + `backdrop-filter: blur(16px) saturate(140%)`, solid under `prefers-reduced-transparency`.
 - **Motion:** tokens and catalogue in `maison-motion`. Every pressable scales to 0.97; respect `prefers-reduced-motion`.
-- **Imagery:** real MSM photography (CC0 demo photos until MSM supplies theirs), `next/image`, AVIF/WebP, explicit `sizes`. Missing image → monogram on `--surface-muted`.
+- **Imagery:** real MSM photography (CC0 demo photos until MSM supplies theirs), `next/image`, AVIF/WebP, explicit `sizes`. Products without a photo use the text-led row (no image box); favourites without a photo use the green plate with the arch motif. The monogram placeholder is only for banners and galleries.
 - **Icons:** Lucide, 1.5px stroke, in gold or green; category tiles may use a photo with an icon + label beneath (reference).
 
 ## Step 3 — Customer menu layout (spec §10)
 
-Mobile first (375px), works up to tablet; on desktop it stays a centred column (max ~560px) rather than stretching.
+Mobile first (375px). From 1024px it becomes a wide layout: full-bleed hero, a sticky category rail beside the sections, and product rows in two columns (owner's call, 14 Dec 2026).
 
 1. **Header:** MSM logo, branch name, language switch (EN | ع). Compact; collapses on scroll.
 2. **Banner carousel:** active banners for this branch; swipeable, dots, no autoplay with sound, autoplay off or slow (≥ 6s) and paused on touch and under reduced motion. Images are cropped by the art-directed ratio, never stretched.

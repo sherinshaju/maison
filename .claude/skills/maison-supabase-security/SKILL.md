@@ -162,7 +162,7 @@ with check (
 
 ## 5. Auth settings
 
-- **Admin-only auth.** Guests never sign in. No public sign-up: disable sign-ups; Super Admins invite users through a server route (secret key) that also writes `user_roles` and `user_branches`.
+- **Admin-only auth.** Guests never sign in. No public sign-up: disable sign-ups; Admins with `users.manage` add people through `public.admin_create_user` (migration 0010: security definer, permission and branch checks inside, one transaction, writes `auth.users`/`auth.identities`, role and branches; only a Super Admin can create a Super Admin), or by email invite through a server route when the secret key is configured. New accounts must change their password on first sign-in. Re-test sign-in for new accounts after any Supabase Auth upgrade.
 - Email + password (or magic link) with strong password rules and leaked-password protection if available on the plan.
 - **Email + password only** (project owner’s decision, 13 Dec 2026): no two-step sign-in; `private.mfa_ok()` always returns true (migration 0008). Use strong, unique passwords and leaked-password protection.
 - Review Authentication › Rate Limits; add CAPTCHA (Turnstile) on the login and password-reset forms if abuse appears.

@@ -24,18 +24,18 @@ type LockupProps = { name: string; tagline?: string; className?: string; size?: 
 
 /** Monogram + wordmark with thin gold rules, as in MSM's header. */
 export function BrandLockup({ name, tagline, className, size = 'md' }: LockupProps) {
-  const word = size === 'lg' ? 'text-[26px] sm:text-[30px]' : size === 'md' ? 'text-[21px]' : 'text-[17px]';
+  const word = size === 'lg' ? 'text-[25px] sm:text-[30px]' : size === 'md' ? 'text-[21px]' : 'text-[17px]';
   return (
     <div className={cn('flex flex-col items-center text-center', className)}>
       <Monogram className={size === 'sm' ? 'h-7 w-6' : 'h-9 w-8'} />
-      <div className="mt-1.5 flex w-full items-center gap-3">
+      <div className="mt-1.5 flex w-full items-center justify-center gap-3">
         <span className="gold-rule hidden flex-1 sm:block" aria-hidden />
-        <span className={cn('font-display font-semibold leading-none tracking-[0.04em] text-brand-contrast', word)}>
+        <span translate="no" className={cn('display leading-none text-brand-contrast', word)}>
           {name}
         </span>
         <span className="gold-rule hidden flex-1 sm:block" aria-hidden />
       </div>
-      {tagline ? <span className="mt-1.5 font-display text-[15px] italic text-gold">{tagline}</span> : null}
+      {tagline ? <span className="mt-2 text-[13px] text-gold-soft">{tagline}</span> : null}
     </div>
   );
 }

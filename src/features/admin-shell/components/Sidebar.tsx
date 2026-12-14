@@ -7,6 +7,7 @@ import * as RadixDialog from '@radix-ui/react-dialog';
 import { Menu, X } from 'lucide-react';
 import { BrandLockup } from '@/components/brand/Monogram';
 import { cn } from '@/components/ui/cn';
+import { fontStyle } from '@/lib/fonts';
 import { NAV } from '../nav';
 
 type Props = { allowed: string[] };
@@ -32,7 +33,7 @@ function NavList({ allowed, onNavigate }: Props & { onNavigate?: () => void }) {
                     aria-current={active ? 'page' : undefined}
                     className={cn(
                       'flex h-11 items-center gap-3 rounded-[var(--radius-control)] px-3 text-[14px] font-medium transition-colors duration-[var(--dur-fast)]',
-                      active ? 'bg-gradient-to-r from-gold to-[#cfae74] text-brand-deep' : 'text-brand-contrast/85 hover:bg-white/5 hover:text-brand-contrast',
+                      active ? 'bg-gold text-brand-deep' : 'text-brand-contrast/85 hover:bg-white/5 hover:text-brand-contrast',
                     )}
                   >
                     <Icon className="size-[18px] shrink-0" strokeWidth={1.75} aria-hidden />
@@ -50,8 +51,10 @@ function NavList({ allowed, onNavigate }: Props & { onNavigate?: () => void }) {
 
 function Brand() {
   return (
-    <div className="px-5 pb-6 pt-7">
+    // The wordmark keeps the brand display face even though the dashboard text is plain.
+    <div className="px-5 pb-5 pt-7" style={fontStyle('en', 'brand') as React.CSSProperties}>
       <BrandLockup name="Maison Samira Maatouk" tagline="Menu admin" size="sm" />
+      <span className="gold-rule mt-5 block opacity-40" aria-hidden />
     </div>
   );
 }
@@ -59,7 +62,7 @@ function Brand() {
 /** Dark green sidebar (reference design) on desktop; drawer on tablet/phone. */
 export function Sidebar({ allowed }: Props) {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col bg-gradient-to-b from-brand to-brand-deep lg:flex">
+    <aside className="on-dark sticky top-0 hidden h-dvh w-[264px] shrink-0 flex-col bg-gradient-to-b from-brand to-brand-deep lg:flex">
       <Brand />
       <NavList allowed={allowed} />
     </aside>
@@ -75,7 +78,7 @@ export function MobileNav({ allowed }: Props) {
       </RadixDialog.Trigger>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-brand-deep/45 data-[state=open]:animate-fade lg:hidden" />
-        <RadixDialog.Content className="fixed inset-y-0 start-0 z-50 flex w-[86vw] max-w-[300px] flex-col bg-gradient-to-b from-brand to-brand-deep shadow-[var(--shadow-raised)] outline-none data-[state=open]:[animation:slide-in_var(--dur-panel)_var(--ease-drawer)] lg:hidden">
+        <RadixDialog.Content className="on-dark fixed inset-y-0 start-0 z-50 flex w-[86vw] max-w-[300px] flex-col bg-gradient-to-b from-brand to-brand-deep shadow-[var(--shadow-raised)] outline-none data-[state=open]:[animation:slide-in_var(--dur-panel)_var(--ease-drawer)] lg:hidden">
           <RadixDialog.Title className="sr-only">Admin menu</RadixDialog.Title>
           <RadixDialog.Close className="press absolute end-3 top-3 grid size-10 place-items-center rounded-full text-brand-contrast/80 hover:bg-white/10" aria-label="Close menu">
             <X className="size-5" aria-hidden />

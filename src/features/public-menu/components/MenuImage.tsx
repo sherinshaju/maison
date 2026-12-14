@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import { Monogram } from '@/components/brand/Monogram';
 import { cn } from '@/components/ui/cn';
@@ -13,13 +16,19 @@ type Props = {
   priority?: boolean;
   fallbackAlt?: string;
   dimmed?: boolean;
+  /** `contain` shows the whole photo on a transparent box (photo viewer). */
+  fit?: 'cover' | 'contain';
 };
 
-/** Product/banner photo with a branded placeholder when there's no image yet. */
-export function MenuImage({ media, locale, sizes, className, priority, fallbackAlt = '', dimmed }: Props) {
+/**
+ * Product/banner photo. Fades and settles in once loaded (priority images are visible at
+ * first paint so LCP never waits); a branded placeholder stands in when there's no image.
+ */
+export function MenuImage({ media, locale, sizes, className, priority, fallbackAlt = '', dimmed, fit = 'cover' }: Props) {
+  const [loaded, setLoaded] = useState(Boolean(priority));
   const src = media?.type === 'video' ? mediaUrl(media.poster) : mediaUrl(media);
   return (
-    <div className={cn(!className?.includes('absolute') && 'relative', 'overflow-hidden bg-surface-muted', className)}>
+    <div className={cn(!className?.includes('absolute') && 'relative', 'overflow-hidden', fit === 'cover' && 'bg-surface-muted', className)}>
       {src ? (
         <Image
           src={src}
@@ -28,10 +37,11 @@ export function MenuImage({ media, locale, sizes, className, priority, fallbackA
           sizes={sizes}
           priority={priority}
           unoptimized={!media?.path && !media?.poster?.path}
-          className={cn(
-            'object-cover transition-[filter,opacity] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
-            dimmed && 'opacity-60 grayscale',
-          )}
+          data-loaded={loaded}
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
+          draggable={false}
+          className={cn('settle', fit === 'cover' ? 'object-cover' : 'object-contain', dimmed && 'opacity-60 grayscale')}
         />
       ) : (
         <div className="absolute inset-0 grid place-items-center" aria-hidden>

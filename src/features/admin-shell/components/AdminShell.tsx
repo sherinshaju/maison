@@ -10,6 +10,7 @@ import { UserMenu } from './UserMenu';
 export async function AdminShell({ children }: { children: ReactNode }) {
   const user = await getAdminUser();
   if (!user) redirect('/admin/login');
+  if (user.mustChangePassword) redirect('/admin/set-password');
   if (!user.role) return <NoAccess email={user.email} />;
 
   const allowed = visibleNav(user.permissions).map((i) => i.href);

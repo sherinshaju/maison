@@ -13,6 +13,8 @@ export type AdminUser = {
   permissions: Set<string>;
   branches: AdminBranch[];
   isGlobal: boolean;
+  /** Added with a temporary password: must choose their own before using the admin. */
+  mustChangePassword: boolean;
 };
 
 /**
@@ -28,10 +30,16 @@ export const getAdminUser = cache(async (): Promise<AdminUser | null> => {
   if (!claims?.sub) return null;
   const userId = claims.sub;
 
-  const [{ data: profile }, { data: roleRow }] = await Promise.all([
-    supabase.from('profiles').select('email, full_name, status').eq('user_id', userId).maybeSingle(),
+  const [profileRes, { data: roleRow }] = await Promise.all([
+    supabase.from('profiles').select('email, full_name, status, must_change_password').eq('user_id', userId).maybeSingle(),
     supabase.from('user_roles').select('roles(id, key, name, scope)').eq('user_id', userId).maybeSingle(),
   ]);
+
+  // Before migration 0009 the flag column doesn't exist yet: fall back to the basic profile.
+  let profile = profileRes.data as { email: string | null; full_name: string | null; status: string; must_change_password?: boolean } | null;
+  if (profileRes.error?.code === '42703') {
+    profile = (await supabase.from('profiles').select('email, full_name, status').eq('user_id', userId).maybeSingle()).data;
+  }
 
   const role = (roleRow?.roles as unknown as { id: string; key: string; name: string; scope: 'global' | 'branch' } | null) ?? null;
   const active = profile?.status !== 'disabled';
@@ -61,6 +69,7 @@ export const getAdminUser = cache(async (): Promise<AdminUser | null> => {
     permissions,
     branches,
     isGlobal: role?.scope === 'global',
+    mustChangePassword: Boolean(profile?.must_change_password),
   };
 });
 

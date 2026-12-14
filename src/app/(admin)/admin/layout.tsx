@@ -12,7 +12,7 @@ export const viewport: Viewport = { themeColor: '#0e3b2c', width: 'device-width'
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={fontVariables} style={fontStyle('en') as React.CSSProperties} suppressHydrationWarning>
+    <html lang="en" dir="ltr" className={fontVariables} style={fontStyle('en', 'plain') as React.CSSProperties} suppressHydrationWarning>
       <body className="min-h-dvh" suppressHydrationWarning>
         <a href="#admin-main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
           Skip to content

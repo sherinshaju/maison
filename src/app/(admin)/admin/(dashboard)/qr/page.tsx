@@ -9,13 +9,14 @@ import { qrSvg } from '@/features/qr/render';
 import type { QrItem } from '@/features/qr/types';
 import { publicMenuUrl, qrTargetUrl } from '@/features/qr/utils';
 import { getAdminUser } from '@/lib/auth/session';
+import { canViewQr } from '@/features/admin-shell/access';
 
 export const metadata = { title: 'QR codes' };
 
 async function Content() {
   const user = await getAdminUser();
   if (!user) redirect('/admin/login');
-  if (!user.role) return <Forbidden what="QR codes" />;
+  if (!canViewQr(user.permissions)) return <Forbidden what="QR codes" />;
   const [branches, base] = await Promise.all([listBranches(), getMenuBase()]);
   const items: QrItem[] = await Promise.all(branches.map(async (b) => {
     const target = qrTargetUrl(base, b.slug);

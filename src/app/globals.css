@@ -61,9 +61,9 @@
   }
   h1, h2, h3 {
     font-family: var(--font-display-family);
-    font-weight: 600;
+    font-weight: var(--display-weight, 600);
     line-height: 1.2;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--display-tracking, -0.02em);
     text-wrap: balance;
   }
   :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 {
@@ -72,15 +72,25 @@
   }
   p { text-wrap: pretty; }
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--focus-ring, var(--brand));
     outline-offset: 2px;
     border-radius: 6px;
   }
   ::selection { background: var(--gold-soft); color: var(--text); }
   button, [role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  a, button { touch-action: manipulation; }
   img { user-select: none; }
 }
 
+/* Display face with its own weight and tracking (Marcellus has a single weight: never pair with font-semibold). */
+@utility display {
+  font-family: var(--font-display-family);
+  font-weight: var(--display-weight, 600);
+  letter-spacing: var(--display-tracking, -0.02em);
+}
+/* Put on dark (green) surfaces so the focus ring switches to gold; on-light resets it inside. */
+@utility on-dark { --focus-ring: var(--gold); }
+@utility on-light { --focus-ring: var(--brand); }
 @utility tabular { font-variant-numeric: tabular-nums; }
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -93,4 +103,17 @@
 @utility gold-rule {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+/* Rule that starts solid beside a heading and fades away from it (mirrors in RTL). */
+@utility gold-fade {
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  &:dir(rtl) { background: linear-gradient(to left, var(--gold), transparent); }
+}
+/* The MSM arch (from the monogram): used for category tiles and photo frames. */
+@utility arch {
+  border-start-start-radius: 999px;
+  border-start-end-radius: 999px;
+  border-end-start-radius: 14px;
+  border-end-end-radius: 14px;
 }

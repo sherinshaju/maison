@@ -8,6 +8,9 @@
   --dur-base: 220ms;
   --dur-panel: 320ms;
   --dur-sheet: 420ms;
+  --dur-reveal: 480ms;     /* decorative only: photo settle on load, card photo hover. Never on UI responses */
+  --dur-autoplay: 6500ms;  /* one hero slide; the progress bar is the timer */
+  --stagger: 45ms;         /* delay between neighbours entering together */
 }
 
 /* One-time entrance used by the menu's first paint (choreographed, ≤ 300ms total). */
@@ -28,10 +31,56 @@
   to { transform: translateX(calc(100% * var(--dir))); }
 }
 
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .animate-rise { animation: rise-in var(--dur-panel) var(--ease-out) both; }
 .animate-fade { animation: fade-in var(--dur-base) var(--ease-out) both; }
 
+/* A value that changed while the page was open (price, sold-out): old out, new in. */
+.animate-swap { animation: swap-in var(--dur-base) var(--ease-out) both; }
+
+/* Hero progress: the active segment fills over one slide; its end advances the carousel. */
+.hero-progress { animation: progress-fill var(--dur-autoplay) linear both; }
+
+/* Bottom sheets (Vaul): same curve as the library, our duration, so the shared-element
+   ghost (useSharedEntrance) and the sheet land together. Drag, velocity hand-off and
+   interruption stay with Vaul. */
+.sheet[data-vaul-drawer] {
+  transition-duration: var(--dur-sheet);
+  animation-duration: var(--dur-sheet);
+  transition-timing-function: var(--ease-drawer);
+  animation-timing-function: var(--ease-drawer);
+}
+.sheet[data-vaul-drawer][data-state="closed"] { animation-duration: var(--dur-panel); } /* exit faster than enter */
+.sheet-overlay[data-vaul-overlay] { animation-duration: var(--dur-panel); }
+
+/* Scroll reveal (useReveal): only elements that start below the fold are ever hidden,
+   and only after hydration, so first paint and LCP are untouched. */
+[data-reveal="pending"] { opacity: 0; transform: translateY(10px); }
+[data-reveal="in"] {
+  transition: opacity var(--dur-panel) var(--ease-out), transform var(--dur-panel) var(--ease-out);
+}
+
+/* Photos fade and settle in when they finish loading instead of popping. */
+.settle { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out), filter var(--dur-fast) var(--ease-out); }
+.settle[data-loaded="false"] { opacity: 0; transform: scale(1.04); }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"] { opacity: 1; transform: none; }
+  [data-reveal="in"] { transition: none; }
+  .settle { transition: opacity var(--dur-fast) ease; }
+  .settle[data-loaded="false"] { transform: none; }
+  .animate-swap { animation: fade-in var(--dur-fast) ease both; }
+  .hero-progress { animation: none; }
+  .sheet[data-vaul-drawer][data-state="open"] { animation-name: fade-in !important; animation-duration: var(--dur-fast); }
+  .sheet[data-vaul-drawer][data-state="closed"] { animation-name: fadeOut !important; animation-duration: var(--dur-press); }
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
@@ -43,4 +92,5 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .glass { backdrop-filter: none !important; background: var(--bg) !important; }
+  .glass-brand { backdrop-filter: none !important; background: var(--brand) !important; }
 }

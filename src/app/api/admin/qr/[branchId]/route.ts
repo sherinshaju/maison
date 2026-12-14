@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getAdminUser } from '@/lib/auth/session';
+import { canViewQr } from '@/features/admin-shell/access';
 import { createClient } from '@/lib/supabase/server';
 import { qrPdf, qrPng, qrSvg } from '@/features/qr/render';
 import { QR_CONTENT_TYPES, menuBaseUrl, parseQrFormat, qrFileName, qrTargetUrl, shortMenuUrl } from '@/features/qr/utils';
@@ -14,7 +15,7 @@ function error(status: number, code: string, message: string) {
 export async function GET(request: NextRequest, { params }: { params: Promise<{ branchId: string }> }) {
   const user = await getAdminUser();
   if (!user) return error(401, 'UNAUTHENTICATED', 'Your session ended. Sign in again.');
-  if (!user.role) return error(403, 'FORBIDDEN', 'Your role doesn’t allow this.');
+  if (!canViewQr(user.permissions)) return error(403, 'FORBIDDEN', 'Your role doesn’t allow this.');
 
   const { branchId } = await params;
   const format = parseQrFormat(request.nextUrl.searchParams.get('format'));

@@ -19,7 +19,7 @@ export function UserMenu({ name, email, role, branches }: Props) {
 
   return (
     <Dropdown.Root>
-      <Dropdown.Trigger className="press flex items-center gap-2.5 rounded-full py-1 pe-1 ps-3 hover:bg-surface-muted" aria-label="Account menu">
+      <Dropdown.Trigger className="press flex min-h-11 items-center gap-2.5 rounded-full py-1 pe-1 ps-3 transition-colors duration-[var(--dur-fast)] hover:bg-surface-muted" aria-label="Account menu">
         <span className="hidden text-end sm:block">
           <span className="block text-[13px] font-medium leading-tight">{name}</span>
           <span className="block text-[12px] leading-tight text-muted">{role}</span>

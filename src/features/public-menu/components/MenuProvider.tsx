@@ -5,13 +5,14 @@ import type { Dictionary } from '@/i18n/dictionaries';
 import type { MenuData } from '../types';
 import { useMenuEvents, type MenuEvents } from '../hooks/useMenuEvents';
 
-type Sheet = { kind: 'product' | 'offer' | 'branch'; id: string } | null;
+/** `origin` is the element that was tapped, so the sheet can grow out of it (useSharedEntrance). */
+type Sheet = { kind: 'product' | 'offer' | 'branch' | 'photos'; id: string; origin?: HTMLElement | null } | null;
 
 type MenuContextValue = {
   data: MenuData;
   t: Dictionary;
   sheet: Sheet;
-  open: (kind: NonNullable<Sheet>['kind'], id: string) => void;
+  open: (kind: NonNullable<Sheet>['kind'], id: string, origin?: HTMLElement | null) => void;
   close: () => void;
   track: MenuEvents['track'];
 };
@@ -43,8 +44,8 @@ export function MenuProvider({ data, t, children }: { data: MenuData; t: Diction
   }, []);
 
   const open = useCallback<MenuContextValue['open']>(
-    (kind, id) => {
-      setSheet({ kind, id });
+    (kind, id, origin) => {
+      setSheet({ kind, id, origin });
       if (kind === 'product') track({ event_type: 'product_view', product_id: id });
       if (!pushed.current) {
         window.history.pushState({ msmSheet: true }, '');

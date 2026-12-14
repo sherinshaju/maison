@@ -1,45 +1,13 @@
 'use server';
 
-import { headers } from 'next/headers';
-import { assertBranchAccess, requirePermission } from '@/lib/auth/guard';
-import type { AdminUser } from '@/lib/auth/session';
+import { requirePermission } from '@/lib/auth/guard';
 import { check, runAction, validate } from '@/lib/actions';
 import { refreshAdmin } from '@/lib/cache/revalidate';
 import { AppError } from '@/lib/errors';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { createClient } from '@/lib/supabase/server';
-import { editUserSchema, inviteUserSchema, MANUAL_INVITE, matrixSchema, type EditUserForm, type InviteUserForm } from './schemas';
+import { editUserSchema, matrixSchema, type EditUserForm } from './schemas';
+import { branchesFor, loadRole, syncBranches } from './access';
 import type { MatrixChange } from './matrix';
-
-type Supabase = Awaited<ReturnType<typeof createClient>>;
-
-
-/** The role as stored (never trust the scope the browser sent). */
-async function loadRole(supabase: Supabase, roleId: string) {
-  const role = check(await supabase.from('roles').select('id, key, scope').eq('id', roleId).maybeSingle()) as { id: string; key: string; scope: 'global' | 'branch' } | null;
-  if (!role) throw new AppError('VALIDATION', 'Choose a role from the list.', { fieldErrors: { roleId: 'Choose a role from the list' } });
-  return role;
-}
-
-/** Branch roles need 1+ branches the caller can see; global roles keep none. */
-function branchesFor(user: AdminUser, scope: 'global' | 'branch', ids: string[]): string[] {
-  if (scope === 'global') return [];
-  const unique = [...new Set(ids)];
-  if (!unique.length) throw new AppError('VALIDATION', 'Choose at least one branch.', { fieldErrors: { branchIds: 'Choose at least one branch for this role' } });
-  const known = new Set(user.branches.map((b) => b.id));
-  if (!unique.every((id) => known.has(id))) throw new AppError('VALIDATION', 'Choose branches from the list.', { fieldErrors: { branchIds: 'Choose branches from the list' } });
-  assertBranchAccess(user, unique);
-  return unique;
-}
-
-/** Makes user_branches match `branchIds` (audit triggers record each add/remove). */
-async function syncBranches(supabase: Supabase, userId: string, branchIds: string[]) {
-  const current = (check(await supabase.from('user_branches').select('branch_id').eq('user_id', userId)) as { branch_id: string }[]).map((r) => r.branch_id);
-  const remove = current.filter((id) => !branchIds.includes(id));
-  const add = branchIds.filter((id) => !current.includes(id));
-  if (remove.length) check(await supabase.from('user_branches').delete().eq('user_id', userId).in('branch_id', remove));
-  if (add.length) check(await supabase.from('user_branches').insert(add.map((branch_id) => ({ user_id: userId, branch_id }))));
-}
 
 /** Role, branches, name and status for one person (S5.4). */
 export async function updateUser(input: EditUserForm) {
@@ -71,55 +39,6 @@ export async function updateUser(input: EditUserForm) {
     refreshAdmin();
     return null;
   }, 'User saved.');
-}
-
-async function siteOrigin(): Promise<string> {
-  const h = await headers();
-  const origin = h.get('origin');
-  if (origin && /^https?:\/\/[^/\s]+$/.test(origin)) return origin;
-  const host = h.get('x-forwarded-host') ?? h.get('host');
-  if (!host || !/^[a-z0-9.:-]+$/i.test(host)) throw new AppError('UNEXPECTED');
-  const proto = h.get('x-forwarded-proto') === 'http' ? 'http' : 'https';
-  return `${proto}://${host}`;
-}
-
-/** Sends a Supabase invite email, then sets the role and branches (needs SUPABASE_SECRET_KEY). */
-export async function inviteUser(input: InviteUserForm) {
-  return runAction(async () => {
-    const user = await requirePermission('users.manage');
-    const data = await validate(inviteUserSchema, input);
-    const admin = createAdminClient();
-    if (!admin) throw new AppError('FORBIDDEN', MANUAL_INVITE);
-    const supabase = await createClient();
-    const role = await loadRole(supabase, data.roleId);
-    const branchIds = branchesFor(user, role.scope, data.branchIds);
-
-    const redirectTo = `${await siteOrigin()}/admin/auth/callback?next=/admin/reset-password`;
-    const { data: invited, error } = await admin.auth.admin.inviteUserByEmail(data.email, {
-      redirectTo,
-      data: data.fullName ? { full_name: data.fullName } : undefined,
-    });
-    if (error || !invited?.user) {
-      const code = (error as { code?: string; status?: number } | null)?.code;
-      if (code === 'email_exists' || (error as { status?: number } | null)?.status === 422) {
-        throw new AppError('CONFLICT', 'Someone with this email already has an account. Find them in the list and change their role.', { fieldErrors: { email: 'This email already has an account' } });
-      }
-      throw new AppError('UNEXPECTED', 'The invite couldn’t be sent. Try again in a minute.', { cause: error });
-    }
-
-    // The profile row comes from the on_auth_user_created trigger. Role + branches are written with the
-    // caller's session so RLS applies and the audit log records who gave the access.
-    try {
-      const userId = invited.user.id;
-      if (data.fullName) check(await supabase.from('profiles').update({ full_name: data.fullName }).eq('user_id', userId));
-      check(await supabase.from('user_roles').upsert({ user_id: userId, role_id: role.id }, { onConflict: 'user_id' }));
-      await syncBranches(supabase, userId, branchIds);
-    } catch (err) {
-      throw new AppError('UNEXPECTED', 'The invite was sent, but the role couldn’t be saved. Find the person in the list and set their role.', { cause: err });
-    }
-    refreshAdmin();
-    return { email: data.email };
-  }, 'Invite sent.');
 }
 
 /** Saves checkbox changes in the roles × permissions matrix. Super Admin is fixed (RLS refuses it too). */

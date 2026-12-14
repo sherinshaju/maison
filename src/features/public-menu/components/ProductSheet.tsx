@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef } from 'react';
 import { Info } from 'lucide-react';
+import { Monogram } from '@/components/brand/Monogram';
 import { Sheet } from '@/components/ui/Sheet';
 import { cn } from '@/components/ui/cn';
 import { iconFor } from '@/components/ui/icons';
-import { mediaAlt, mediaUrl } from '@/lib/media';
-import type { MenuMedia } from '../types';
-import { MenuImage } from './MenuImage';
+import { useSharedEntrance } from '../hooks/useSharedEntrance';
+import type { MenuProduct } from '../types';
 import { Price } from './Price';
+import { ProductGallery } from './ProductGallery';
 import { useMenu } from './MenuProvider';
 
 /** Product detail: gallery (photos/video), description, labels, allergens (spec §10.4). */
@@ -21,115 +22,93 @@ export function ProductSheet() {
       open={Boolean(product)}
       onOpenChange={(o) => !o && close()}
       title={product?.name ?? ''}
+      hideTitle
       closeLabel={t.menu.close}
       dir={data.locale === 'ar' ? 'rtl' : 'ltr'}
+      className={product?.media.length ? 'lg:max-w-4xl' : undefined}
     >
-      {product ? (
-        <div className="px-5 pt-4">
-          {product.media.length ? <Gallery media={product.media} name={product.name} /> : null}
-          <div className="mt-4 flex items-baseline justify-between gap-4">
-            <Price value={product.price} locale={data.locale} decimals={data.settings.show_price_decimals}
-              className={cn('text-[20px]', product.is_available ? 'text-brand' : 'text-muted line-through')} />
-            {!product.is_available ? (
-              <span className="rounded-full bg-danger-bg px-2.5 py-1 text-[13px] font-medium text-danger">{t.menu.soldOut}</span>
-            ) : null}
-          </div>
-          {product.description ? <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed">{product.description}</p> : null}
-
-          {product.labels.length ? (
-            <div className="mt-5">
-              <h3 className="text-[17px]">{t.menu.labels}</h3>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {product.labels.map((key) => {
-                  const label = data.labels[key];
-                  if (!label) return null;
-                  const Icon = iconFor(label.icon);
-                  return (
-                    <li key={key} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[13px]">
-                      <Icon className="size-4 text-gold" strokeWidth={1.75} aria-hidden /> {label.name}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ) : null}
-
-          <div className="mt-5">
-            <h3 className="text-[17px]">{t.menu.allergens}</h3>
-            {product.allergens.length ? (
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {product.allergens.map((key) => (
-                  <li key={key} className="rounded-full bg-warning-bg px-3 py-1.5 text-[13px] font-medium text-warning">
-                    {data.allergens[key] ?? key}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-1 text-muted">{t.menu.noAllergens}</p>
-            )}
-          </div>
-          <p className="mt-5 flex gap-2 rounded-[var(--radius-control)] bg-surface-muted p-3.5 text-[13px] text-muted">
-            <Info className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-            {t.menu.allergyNote}
-          </p>
-        </div>
-      ) : null}
+      {product ? <ProductDetail key={product.id} product={product} origin={sheet?.origin} /> : null}
     </Sheet>
   );
 }
 
-function Gallery({ media, name }: { media: MenuMedia[]; name: string }) {
+function ProductDetail({ product, origin }: { product: MenuProduct; origin?: HTMLElement | null }) {
   const { data, t } = useMenu();
-  const [index, setIndex] = useState(0);
-  return (
-    <div>
-      <div
-        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[var(--radius-control)]"
-        onScroll={(e) => {
-          const el = e.currentTarget;
-          setIndex(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
-        }}
-      >
-        {media.map((m, i) =>
-          m.type === 'video' ? (
-            <VideoSlide key={m.id} media={m} label={`${t.menu.playVideo}: ${name}`} />
-          ) : (
-            <MenuImage key={m.id} media={m} locale={data.locale} sizes="(min-width: 640px) 536px, 92vw" priority={i === 0}
-              className="aspect-[4/3] w-full shrink-0 snap-start" fallbackAlt={name} />
-          ),
-        )}
-      </div>
-      {media.length > 1 ? (
-        <div className="mt-2 flex justify-center gap-1.5" aria-hidden>
-          {media.map((m, i) => (
-            <span key={m.id} className={cn('h-1.5 w-1.5 rounded-full bg-line transition-[transform,background-color] duration-[var(--dur-base)]',
-              i === index && 'scale-x-[2.4] bg-gold')} />
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
-}
+  const root = useRef<HTMLDivElement>(null);
+  useSharedEntrance(root, origin);
 
-function VideoSlide({ media, label }: { media: MenuMedia; label: string }) {
-  const { data } = useMenu();
-  const [failed, setFailed] = useState(false);
-  const src = mediaUrl(media);
-  const poster = mediaUrl(media.poster) ?? undefined;
-  if (failed || !src) {
-    return <MenuImage media={media} locale={data.locale} sizes="536px" className="aspect-[4/3] w-full shrink-0 snap-start" />;
-  }
+  const hasMedia = product.media.length > 0;
+  const soldOut = !product.is_available;
+  const category = data.categories.find((c) => c.id === product.category_id)?.name;
+  const labels = product.labels.map((key) => ({ key, label: data.labels[key] })).filter((l) => l.label);
+
+  // The visible heading is decorative for assistive tech: the sheet is already labelled by its title.
+  const heading = (
+    <>
+      {category ? <p className={cn('text-[13px] font-medium', hasMedia ? 'text-muted' : 'text-gold-soft')}>{category}</p> : null}
+      <p aria-hidden data-shared="title" className="display mt-1 w-fit text-[28px] leading-[1.15] lg:text-[32px]">{product.name}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <Price value={product.price} locale={data.locale} decimals={data.settings.show_price_decimals}
+          className={cn('text-[19px]', soldOut ? 'font-medium line-through decoration-1 opacity-70' : hasMedia ? 'text-brand' : 'text-gold-soft')} />
+        {soldOut ? (
+          <span className="rounded-full bg-danger-bg px-2.5 py-1 text-[13px] font-medium text-danger">{t.menu.soldOut}</span>
+        ) : null}
+      </div>
+    </>
+  );
+
   return (
-    <video
-      className="aspect-[4/3] w-full shrink-0 snap-start bg-surface-muted object-cover"
-      src={src}
-      poster={poster}
-      controls
-      muted
-      playsInline
-      preload="none"
-      aria-label={mediaAlt(media, data.locale) || label}
-      onError={() => setFailed(true)}
-    />
+    <div ref={root} className={cn('px-3 pt-1', hasMedia && 'lg:grid lg:grid-cols-2 lg:items-start lg:gap-7 lg:px-5')}>
+      {hasMedia ? (
+        <ProductGallery media={product.media} name={product.name} dimmed={soldOut} />
+      ) : (
+        // No photo: a green plate with the arch motif carries the name, so the sheet opens on something deliberate.
+        <div className="relative overflow-hidden rounded-[16px] bg-brand px-5 pb-6 pt-14 text-brand-contrast">
+          <Monogram className="pointer-events-none absolute -top-5 end-10 h-40 w-auto opacity-15" />
+          <span className="pointer-events-none absolute inset-2 rounded-[10px] border border-gold/25" aria-hidden />
+          <div className="relative">{heading}</div>
+        </div>
+      )}
+
+      <div className="px-2 pb-2">
+        {hasMedia ? <div className="pt-5 lg:pe-12 lg:pt-1">{heading}</div> : null}
+        {product.description ? <p className="mt-5 max-w-[60ch] text-[15px] leading-relaxed">{product.description}</p> : null}
+
+        {labels.length ? (
+          <section className="mt-6 border-t border-line pt-5">
+            <h3 className="text-[19px]">{t.menu.labels}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {labels.map(({ key, label }) => {
+                const Icon = iconFor(label.icon);
+                return (
+                  <li key={key} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[13px]">
+                    <Icon className="size-4 text-gold" strokeWidth={1.75} aria-hidden /> {label.name}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
+
+        <section className="mt-6 border-t border-line pt-5">
+          <h3 className="text-[19px]">{t.menu.allergens}</h3>
+          {product.allergens.length ? (
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {product.allergens.map((key) => (
+                <li key={key} className="rounded-full bg-warning-bg px-3 py-1.5 text-[13px] font-medium text-warning">
+                  {data.allergens[key] ?? key}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1.5 text-muted">{t.menu.noAllergens}</p>
+          )}
+          <p className="mt-4 flex gap-2 text-[13px] text-muted">
+            <Info className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+            {t.menu.allergyNote}
+          </p>
+        </section>
+      </div>
+    </div>
   );
 }
