@@ -45,6 +45,7 @@ IDs are used in tests (`maison-testing`). Each story's acceptance criteria are i
 - **S4.3** Guest opens a product to see photos/video, full description and allergens in a sheet, and closes it by swiping down.
 - **S4.4** Guest sees current offers and banners for that branch, with terms.
 - **S4.5** Guest opens branch info (address, call, directions) and the Google review page.
+- **S4.6** As a café guest with one hand free, I search the branch menu by dish, drink, ingredient, category or dietary label, so I find an item without scrolling every category. Entry: a search field under the hero and a search icon in the header (always reachable). ✓ results show this branch's effective prices and sold-out states (filters the menu already loaded: no request, no new cache, the query is never logged — PDPL); ✓ every word must match, names ranked first, sold-out last; ✓ Arabic matches without diacritics or hamza and with ه/ة, ي/ى; ✓ empty query shows category chips; ✓ no results shows a plain message and "Clear search"; ✓ the query is kept after opening a result and coming back; ✓ EN + AR, RTL. Tests: `src/features/public-menu/utils/search.test.ts`.
 
 ### E5 QR, analytics, controls (Phase 5)
 - **S5.1** Super Admin downloads each branch's QR as PNG/SVG/PDF; it always encodes the permanent URL.

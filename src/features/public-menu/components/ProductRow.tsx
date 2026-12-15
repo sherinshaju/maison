@@ -49,7 +49,7 @@ export function ProductRow({ product, priority, showFeatured = true }: { product
               {t.menu.soldOut}
             </span>
           ) : featured ? (
-            <span className="rounded-full bg-gold-soft px-2 py-0.5 text-[12px] font-medium text-brand">{t.menu.featured}</span>
+            <span className="rounded-full bg-sage-soft px-2 py-0.5 text-[12px] font-medium text-brand">{t.menu.featured}</span>
           ) : null}
           {product.labels.slice(0, 3).map((key) => {
             const label = data.labels[key];

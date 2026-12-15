@@ -1,22 +1,18 @@
 import { cn } from '@/components/ui/cn';
 
-/** Placeholder MSM monogram (two linked arches, after the reference logo) until MSM's files arrive. */
+/**
+ * The MSM monogram (client logo file `public/brand/msm-monogram.png`, 876 × 1004), drawn as a mask
+ * so it takes the text colour: gold by default, any opacity or tint the screen needs. Used on every
+ * screen (menu header, product plates, admin sidebar, sign-in), so swapping the file updates all of them.
+ */
 export function Monogram({ className, title }: { className?: string; title?: string }) {
   return (
-    <svg
-      viewBox="0 0 40 48"
-      className={cn('text-gold', className)}
+    <span
+      className={cn('msm-logo inline-block aspect-[876/1004] shrink-0 bg-current text-gold', className)}
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-    >
-      <path d="M6 44V16a9 9 0 0 1 18 0v28" />
-      <path d="M16 44V16a9 9 0 0 1 18 0v28" />
-    </svg>
+    />
   );
 }
 

@@ -8,7 +8,7 @@ export function MenuSkeleton() {
     <div aria-busy="true" aria-live="polite" className="animate-fade [animation-delay:150ms]">
       <div className="h-[min(76svh,600px)] min-h-[440px] bg-brand-deep lg:h-[min(74vh,700px)]" />
       <div className="mx-auto flex max-w-6xl gap-3.5 overflow-hidden px-4 pt-8 sm:px-6 lg:justify-center lg:pt-12">
-        {Array.from({ length: 6 }, (_, i) => <div key={i} className={`arch h-[100px] w-[78px] shrink-0 ${bar}`} />)}
+        {Array.from({ length: 6 }, (_, i) => <div key={i} className={`size-[78px] shrink-0 rounded-[14px] ${bar}`} />)}
       </div>
       <div className="mx-auto grid max-w-6xl gap-x-14 gap-y-4 px-4 pt-12 sm:px-6 lg:grid-cols-2">
         {Array.from({ length: 6 }, (_, i) => <div key={i} className={`h-[84px] ${bar}`} />)}

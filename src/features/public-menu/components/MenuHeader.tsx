@@ -6,6 +6,7 @@ import { Monogram } from '@/components/brand/Monogram';
 import { cn } from '@/components/ui/cn';
 import { menuPath } from '@/i18n/config';
 import { useMenu } from './MenuProvider';
+import { SearchIconButton } from './SearchEntry';
 
 /** The hero places this marker where the full lockup ends; once it scrolls away the bar condenses. */
 export const HERO_MARK_ID = 'menu-hero-mark';
@@ -64,7 +65,8 @@ export function MenuHeader() {
           <Monogram className="h-7 w-6" />
           <span className="display hidden text-[18px] leading-none sm:block">{t.brand.name}</span>
         </div>
-        <div className="flex justify-end">
+        <div className="flex items-center justify-end gap-0.5">
+          <SearchIconButton />
           <a
             href={menuPath(branch.slug, other)}
             onClick={() => track({ event_type: 'language_switch' })}

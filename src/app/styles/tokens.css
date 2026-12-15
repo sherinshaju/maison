@@ -1,16 +1,19 @@
-/* MSM brand tokens — the only place raw colours live (maison-ui-design Step 2). */
+/* MSM brand tokens — the only place raw colours live (maison-ui-design Step 2).
+   Client colours (15 Dec 2026): #F9F9F7 base, #88B799 sage accent; deep green and gold stay. */
 :root {
   --brand: #0e3b2c;
   --brand-deep: #082a1f;
-  --brand-contrast: #f7f1e6;
+  --brand-contrast: #f9f9f7;
   --gold: #b8914f;
   --gold-soft: #eadcc0;
-  --bg: #f7f1e6;
-  --surface: #fffcf6;
-  --surface-muted: #efe6d6;
+  --sage: #88b799;       /* accent: fills, rules, icons; never text on a light ground */
+  --sage-soft: #d7e5db;  /* tinted chips: brand text on it is 9.5:1 */
+  --bg: #f9f9f7;
+  --surface: #ffffff;
+  --surface-muted: #eeeee8;
   --text: #1c2420;
   --muted: #5e6a63;
-  --border: #e4d9c6;
+  --border: #e3e3da;
   --success: #1e7a46;
   --success-bg: #e3f2e8;
   --warning: #8a5a00;
@@ -24,11 +27,13 @@
 [dir="rtl"] { --dir: -1; }
 
 [data-theme="dark"] {
-  --brand: #7fb89c;
+  --brand: #88b799;
   --brand-deep: #06150f;
   --brand-contrast: #06150f;
   --gold: #d4b072;
   --gold-soft: #3a3020;
+  --sage: #88b799;
+  --sage-soft: #1e2d25;
   --bg: #0f1412;
   --surface: #161c19;
   --surface-muted: #1f2622;
@@ -42,5 +47,5 @@
 }
 
 @media (prefers-contrast: more) {
-  :root { --border: #b9ab92; --muted: #444d47; }
+  :root { --border: #a9a99c; --muted: #444d47; }
 }

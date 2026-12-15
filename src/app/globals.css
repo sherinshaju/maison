@@ -19,6 +19,8 @@
   --color-brand-contrast: var(--brand-contrast);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
@@ -91,6 +93,12 @@
 /* Put on dark (green) surfaces so the focus ring switches to gold; on-light resets it inside. */
 @utility on-dark { --focus-ring: var(--gold); }
 @utility on-light { --focus-ring: var(--brand); }
+
+/* Client logo as a mask: colour comes from background-color (bg-current), so tokens and opacity apply. */
+@utility msm-logo {
+  mask: url("/brand/msm-monogram.png") center / contain no-repeat;
+  -webkit-mask: url("/brand/msm-monogram.png") center / contain no-repeat;
+}
 @utility tabular { font-variant-numeric: tabular-nums; }
 @utility no-scrollbar {
   scrollbar-width: none;

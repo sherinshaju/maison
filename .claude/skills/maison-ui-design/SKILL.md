@@ -24,23 +24,25 @@ These skills open with a fixed "Initial Response" line when invoked without a qu
 
 ## Step 2 — Apply the brand (never improvise new tokens)
 
-> **Source:** MSM's reference designs (13 Dec 2026). Real logo files and a formal brand guide may still refine the values; change them here and in `src/app/styles/tokens.css` only — no component holds a raw colour.
+> **Source:** MSM's reference designs (13 Dec 2026); client colours 15 Dec 2026: base `#F9F9F7`, accent `#88B799` (owner: accent, keep the deep green). Real logo files and a formal brand guide may still refine the values; change them here and in `src/app/styles/tokens.css` only — no component holds a raw colour.
 
 **Feel:** an Arab maison café and patisserie: deep green and warm gold on cream, classic serif headings, generous spacing, real food photography as the hero. Premium through restraint, never glitter.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--brand` (maison green) | `#0E3B2C` | `#7FB89C` | Header, sidebar, primary buttons, active category |
+| `--brand` (maison green) | `#0E3B2C` | `#88B799` | Header, sidebar, primary buttons, active category |
 | `--brand-deep` | `#082A1F` | `#06150F` | Hero overlay, pressed states, admin sidebar gradient end |
-| `--brand-contrast` | `#F7F1E6` | `#06150F` | Text on `--brand` |
+| `--brand-contrast` | `#F9F9F7` | `#06150F` | Text on `--brand` |
 | `--gold` | `#B8914F` | `#D4B072` | Logo lines, thin dividers, featured/offer badges, focus ring |
 | `--gold-soft` | `#EADCC0` | `#3A3020` | Gold tints, selected chips |
-| `--bg` (cream) | `#F7F1E6` | `#0F1412` | Page background |
-| `--surface` | `#FFFCF6` | `#161C19` | Cards, sheets |
-| `--surface-muted` | `#EFE6D6` | `#1F2622` | Tiles, skeletons, image placeholders |
+| `--sage` (client accent) | `#88B799` | `#88B799` | Accent fills, hover borders, rules, icons on green. Never text on a light ground (2.1:1) |
+| `--sage-soft` | `#D7E5DB` | `#1E2D25` | Tinted chips and badges ("Favourite"), hover tints; brand text on it |
+| `--bg` (off-white, client) | `#F9F9F7` | `#0F1412` | Page background |
+| `--surface` | `#FFFFFF` | `#161C19` | Cards, sheets |
+| `--surface-muted` | `#EEEEE8` | `#1F2622` | Tiles, skeletons, image placeholders |
 | `--text` | `#1C2420` | `#F1ECE2` | Body text |
 | `--muted` | `#5E6A63` | `#A7B0AA` | Descriptions, meta |
-| `--border` | `#E4D9C6` | `#2A322E` | Card borders, dividers |
+| `--border` | `#E3E3DA` | `#2A322E` | Card borders, dividers |
 | `--success` | `#1E7A46` on `#E3F2E8` | — | Active, published |
 | `--warning` | `#8A5A00` on `#FBF0D9` | — | Scheduled, custom price |
 | `--danger` | `#A8261B` on `#FBE9E6` | — | Errors, sold out, archived |

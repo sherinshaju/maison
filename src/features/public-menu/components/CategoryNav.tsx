@@ -7,7 +7,7 @@ import { scrollToCategory, sectionId, useCategorySpy } from '../hooks/useCategor
 import { MenuImage } from './MenuImage';
 import { useMenu } from './MenuProvider';
 
-/** First view: categories framed in the MSM arch (the shape of the monogram). */
+/** First view: categories in square gold-bordered frames, matching the cards below. */
 export function CategoryTiles() {
   const { data, t } = useMenu();
   return (
@@ -23,13 +23,13 @@ export function CategoryTiles() {
             <li key={c.id} className="animate-rise shrink-0 snap-start" style={{ animationDelay: `calc(var(--stagger) * ${Math.min(i, 6)})` }}>
               <button type="button" onClick={() => scrollToCategory(c.id)} className="press group flex w-[78px] flex-col items-center gap-2.5 text-center">
                 <span className={cn(
-                  'arch relative grid h-[100px] w-[78px] place-items-center overflow-hidden border border-gold/50 bg-surface',
-                  'transition-[border-color,background-color] duration-[var(--dur-fast)] [@media(hover:hover)]:group-hover:border-gold [@media(hover:hover)]:group-hover:bg-gold-soft/40',
+                  'relative grid size-[78px] place-items-center overflow-hidden rounded-[14px] border border-gold/50 bg-surface',
+                  'transition-[border-color,background-color] duration-[var(--dur-fast)] [@media(hover:hover)]:group-hover:border-gold [@media(hover:hover)]:group-hover:bg-sage-soft/60',
                 )}>
                   {c.media
                     ? <MenuImage media={c.media} locale={data.locale} sizes="78px" className="absolute inset-0" fallbackAlt="" />
-                    : <Icon className="mt-2 size-7 text-brand" strokeWidth={1.25} aria-hidden />}
-                  <span className="arch pointer-events-none absolute inset-[3px] border border-gold/30" aria-hidden />
+                    : <Icon className="size-7 text-brand" strokeWidth={1.25} aria-hidden />}
+                  <span className="pointer-events-none absolute inset-[3px] rounded-[11px] border border-gold/30" aria-hidden />
                 </span>
                 <span className="text-[13px] font-medium leading-tight text-ink">{c.name}</span>
               </button>

@@ -62,7 +62,7 @@ describe('ProductRow', () => {
     unmount();
     const noPhoto = renderRow(en, 'eggs-benedict');
     expect(noPhoto.container.querySelector('[data-shared="image"]')).toBeNull();
-    expect(noPhoto.container.querySelector('span[aria-hidden].size-20 svg')).not.toBeNull();
+    expect(noPhoto.container.querySelector('span[aria-hidden].size-20 .msm-logo')).not.toBeNull();
   });
 
   it('opens the photo viewer when the photo is held, without also opening the product', () => {

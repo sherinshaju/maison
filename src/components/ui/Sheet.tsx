@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { Drawer } from 'vaul';
 import { X } from 'lucide-react';
 import { cn } from './cn';
@@ -15,6 +15,8 @@ type SheetProps = {
   children: ReactNode;
   className?: string;
   dir?: 'ltr' | 'rtl';
+  /** Focused when the sheet opens instead of the close button (e.g. a search field). */
+  initialFocus?: RefObject<HTMLElement | null>;
 };
 
 /**
@@ -22,13 +24,17 @@ type SheetProps = {
  * On wide screens it stays a bottom sheet but is centred and capped in width.
  * `hideTitle` keeps the title for screen readers when the content draws its own heading.
  */
-export function Sheet({ open, onOpenChange, title, description, hideTitle, closeLabel, children, className, dir }: SheetProps) {
+export function Sheet({ open, onOpenChange, title, description, hideTitle, closeLabel, children, className, dir, initialFocus }: SheetProps) {
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground={false}>
       <Drawer.Portal>
         <Drawer.Overlay className="sheet-overlay fixed inset-0 z-40 bg-brand-deep/55" />
         <Drawer.Content
           dir={dir}
+          onOpenAutoFocus={initialFocus ? (e) => {
+            e.preventDefault();
+            initialFocus.current?.focus({ preventScroll: true });
+          } : undefined}
           className={cn(
             'sheet fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full max-w-xl flex-col',
             'rounded-t-[24px] bg-surface shadow-[var(--shadow-raised)] outline-none',

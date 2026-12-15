@@ -6,7 +6,7 @@ import type { MenuData } from '../types';
 import { useMenuEvents, type MenuEvents } from '../hooks/useMenuEvents';
 
 /** `origin` is the element that was tapped, so the sheet can grow out of it (useSharedEntrance). */
-type Sheet = { kind: 'product' | 'offer' | 'branch' | 'photos'; id: string; origin?: HTMLElement | null } | null;
+type Sheet = { kind: 'product' | 'offer' | 'branch' | 'photos' | 'search'; id: string; origin?: HTMLElement | null } | null;
 
 type MenuContextValue = {
   data: MenuData;
